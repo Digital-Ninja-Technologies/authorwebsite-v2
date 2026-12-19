@@ -7,6 +7,7 @@ import { fmtDate, spotifyEmbed, useAsync, youtubeId } from "../lib";
 import { PostArt } from "../site/blog";
 import { Arrow, Loading, PlayIcon } from "../site/ui";
 import { track } from "../analytics";
+import { Split } from "../site/Split";
 
 function Thumb({ ep }: { ep: Ep }) {
   const id = youtubeId(ep.youtube_url);
@@ -69,7 +70,7 @@ export default function Podcast() {
         <div className="v-hero2">
           <div>
             <p className="v-eye">The podcast</p>
-            <h1 className="v-h1">The TPRM Podcast</h1>
+            <Split as="h1" className="v-h1" text="The TPRM Podcast" />
             <p className="v-lead">One idea from the books per episode, pushed into the messy part: live case studies, supplier incidents and what good looks like when the deadline is Friday.</p>
             <div className="v-row" style={{ marginTop: "2rem" }}>
               {site?.youtube_channel_url && <a className="v-btn v-btn--signal" href={site.youtube_channel_url} target="_blank" rel="noopener noreferrer">Subscribe on YouTube <Arrow /></a>}
@@ -148,7 +149,7 @@ export function Episode() {
       <Seo title={ep.title} description={ep.description} />
       <nav className="v-crumbs" aria-label="Breadcrumb"><Link to="/podcast">Podcast</Link><span aria-hidden="true">/</span><Link to={ep.type === "audio" ? "/podcast?t=audio" : "/podcast"}>{ep.type === "audio" ? "Audio" : "Video"}</Link></nav>
       <div className="v-narrow" style={{ marginTop: "2rem" }}>
-        <h1 className="v-h1" style={{ fontSize: "clamp(2.2rem,5vw,4rem)" }}>{ep.title}</h1>
+        <Split as="h1" className="v-h1" style={{ fontSize: "clamp(2.2rem,5vw,4rem)" }} text={ep.title} />
         <p className="v-meta" style={{ margin: "1.2rem 0 2rem" }}>{fmtDate(ep.published_at)}{ep.chapter && ` · ${ep.chapter}`}{ep.duration && ` · ${ep.duration}`}</p>
         <Player ep={ep} />
         <p className="v-lead" style={{ marginTop: "2rem" }}>{ep.description}</p>

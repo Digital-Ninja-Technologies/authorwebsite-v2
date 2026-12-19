@@ -365,3 +365,26 @@ body:has(.v2) { background: #F7F6F2; }
 @media (prefers-reduced-motion: reduce) { .v-rv { animation: none !important; } .v2 * { scroll-behavior: auto !important; } }
 .v-skip { position: absolute; left: -999px; } .v-skip:focus { left: 1rem; top: 1rem; z-index: 999; background: var(--v-ink); color: #fff; padding: .6rem 1rem; border-radius: 99px; }
 .v2 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---- Text motion: word-mask headlines, staggered hero copy, drawn eyebrow lines ---- */
+.v2 .sw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .14em; margin: 0 -.04em -.14em; }
+.v2 .sw__i { display: inline-block; transform: translateY(112%) rotate(2.5deg); transform-origin: 0 100%; animation: v-word 1s var(--v-ease, cubic-bezier(.2,.7,.1,1)) both; animation-delay: calc(var(--d, 0s) + var(--i, 0) * 70ms); }
+.v2 [data-split]:not([data-play]) .sw__i { animation-play-state: paused; }
+@keyframes v-word { from { transform: translateY(112%) rotate(2.5deg); } to { transform: none; } }
+
+.v2 .v-hero__copy > .v-lead, .v2 .v-hero__copy > .v-row, .v2 .v-hero__copy > .v-by { animation: v-fade .9s var(--v-ease, cubic-bezier(.2,.7,.1,1)) both; }
+.v2 .v-hero__copy > .v-lead { animation-delay: .55s; }
+.v2 .v-hero__copy > .v-row { animation-delay: .7s; }
+.v2 .v-hero__copy > .v-by { animation-delay: .85s; }
+.v2 .v-page > .v-lead, .v2 .v-hero2 .v-lead { animation: v-fade .9s var(--v-ease, cubic-bezier(.2,.7,.1,1)) .4s both; }
+@keyframes v-fade { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.v2 .v-eye::before { transform-origin: left; animation: v-line .9s var(--v-ease, cubic-bezier(.2,.7,.1,1)) .1s both; }
+@keyframes v-line { from { transform: scaleX(0); } to { transform: none; } }
+
+.v2 .v-link, .v2 .v-more { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 1px; transition: background-size .45s var(--v-ease, cubic-bezier(.2,.7,.1,1)); }
+.v2 .v-link:hover, .v2 .v-more:hover { background-size: 0 1px; background-position: 100% 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v2 .sw__i, .v2 .v-hero__copy > *, .v2 .v-page > .v-lead, .v2 .v-hero2 .v-lead, .v2 .v-eye::before { animation: none !important; transform: none !important; opacity: 1 !important; }
+}

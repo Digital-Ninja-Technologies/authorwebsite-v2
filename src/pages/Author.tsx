@@ -2,6 +2,7 @@ import { Link, useOutletContext } from "react-router-dom";
 import type { SiteSettings } from "../api";
 import { Seo } from "../components/Seo";
 import { Arrow } from "../site/ui";
+import { Split } from "../site/Split";
 
 export default function Author() {
   const { site } = useOutletContext<{ site: SiteSettings | null }>();
@@ -14,7 +15,7 @@ export default function Author() {
         <div className="v-au__ph">{site.author_photo_url && <img src={site.author_photo_url} alt={`Portrait of ${site.author_name}`} />}</div>
         <div className="v-au__tx">
           <p className="v-tag"><i />The author</p>
-          <h1 className="v-h1" style={{ fontSize: "clamp(3rem,7vw,6rem)" }}>{site.author_name}</h1>
+          <Split as="h1" className="v-h1" style={{ fontSize: "clamp(3rem,7vw,6rem)" }} text={site.author_name} />
           {site.tagline && <p className="v-lead" style={{ color: "var(--v-signal-d)" }}>{site.tagline}</p>}
           <p className="v-au__bio">{site.author_bio}</p>
           {site.author_experience.length > 0 && (

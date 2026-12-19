@@ -6,6 +6,7 @@ import { PostCard, PostMedia, categoryUrl, readTime } from "../site/blog";
 import { Seo } from "../components/Seo";
 import { fmtDate, sanitize, useAsync } from "../lib";
 import { Arrow, Loading } from "../site/ui";
+import { Split } from "../site/Split";
 
 const PAGE = 6;
 
@@ -28,7 +29,7 @@ export default function Blog() {
     <section className="v-wrap v-page">
       <Seo title="Blog" description="High-level posts on third-party risk for senior professionals." />
       <nav className="v-crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span>Blog</span></nav>
-      <h1 className="v-h1">The blog</h1>
+      <Split as="h1" className="v-h1" text="The blog" />
       <p className="v-lead">Short, sharp and practical writing on third-party risk for senior professionals.</p>
 
       <div className="v-bbar">
@@ -96,7 +97,7 @@ export function PostPage() {
         jsonLd={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.summary, datePublished: p.published_at, dateModified: p.updated_at, image: p.cover_url, author: p.author ? { "@type": "Person", name: p.author } : undefined }} />
       <header className="v-wrap v-page v-ph">
         <nav className="v-crumbs" aria-label="Breadcrumb"><Link to="/blog">Blog</Link><span aria-hidden="true">/</span><Link to={categoryUrl(p.category)}>{p.category}</Link></nav>
-        <h1 className="v-h1">{p.title}</h1>
+        <Split as="h1" className="v-h1" text={p.title} />
         {p.subtitle && <p className="v-lead">{p.subtitle}</p>}
         <p className="v-meta">{p.author && <>By <b style={{ color: "var(--v-ink)", fontWeight: 500 }}>{p.author}</b> · </>}{fmtDate(p.published_at)} · {readTime(p.body)} min read</p>
       </header>
@@ -110,7 +111,7 @@ export function PostPage() {
       </div>
       {related.length > 0 && (
         <section className="v-sec"><div className="v-wrap">
-          <div className="v-head2"><div><h2 className="v-h2" style={{ fontSize: "clamp(1.9rem,3.6vw,3rem)" }}>Keep reading</h2></div><Link to="/blog" className="v-link">All articles <Arrow /></Link></div>
+          <div className="v-head2"><div><Split as="h2" className="v-h2" style={{ fontSize: "clamp(1.9rem,3.6vw,3rem)" }} text="Keep reading" /></div><Link to="/blog" className="v-link">All articles <Arrow /></Link></div>
           <div className="v-posts">{related.map((r) => <PostCard key={r.id} post={r} />)}</div>
         </div></section>
       )}

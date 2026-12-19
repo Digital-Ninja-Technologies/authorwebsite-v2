@@ -6,6 +6,7 @@ import { Arrow, Cover, Loading } from "../site/ui";
 import { Seo } from "../components/Seo";
 import { isEmail, money, useAsync } from "../lib";
 import { track } from "../analytics";
+import { Split } from "../site/Split";
 
 export default function Checkout() {
   const { slug = "" } = useParams();
@@ -49,7 +50,7 @@ export default function Checkout() {
     <section className="v-wrap v-page">
       <Seo title="Checkout" />
       <nav className="v-crumbs" aria-label="Breadcrumb"><Link to="/books">Books</Link><span aria-hidden="true">/</span><Link to={`/books/${book.slug}`}>{book.title}</Link><span aria-hidden="true">/</span><span>Checkout</span></nav>
-      <h1 className="v-h1" style={{ fontSize: "clamp(2.4rem,6vw,4.6rem)", marginBottom: "2.5rem" }}>Checkout</h1>
+      <Split as="h1" className="v-h1" style={{ fontSize: "clamp(2.4rem,6vw,4.6rem)", marginBottom: "2.5rem" }} text="Checkout" />
       <div className="v-co">
         <form onSubmit={submit} noValidate className="v-card">
           {fail && <ErrorBox message={fail} />}
@@ -115,11 +116,11 @@ export function CheckoutSuccess() {
     <section className="v-wrap v-narrow v-page">
       <Seo title="Order confirmed" />
       {error || !order ? (
-        <><h1 className="v-h1" style={{ fontSize: "clamp(2.2rem,5vw,3.8rem)" }}>We’re confirming your payment</h1><p className="v-lead">If you were charged, your order will appear shortly and a confirmation email will be sent. Contact us if you hear nothing.</p></>
+        <><Split as="h1" className="v-h1" style={{ fontSize: "clamp(2.2rem,5vw,3.8rem)" }} text="We’re confirming your payment" /><p className="v-lead">If you were charged, your order will appear shortly and a confirmation email will be sent. Contact us if you hear nothing.</p></>
       ) : (
         <>
           <p className="v-tag"><i />Thank you</p>
-          <h1 className="v-h1" style={{ fontSize: "clamp(2.6rem,6vw,5rem)" }}>Order confirmed</h1>
+          <Split as="h1" className="v-h1" style={{ fontSize: "clamp(2.6rem,6vw,5rem)" }} text="Order confirmed" />
           <p className="v-lead">A receipt has been sent to {order.buyer_email}.</p>
           <div className="v-card" style={{ marginTop: "2.2rem" }}>
             <div className="v-lines">{order.items.map((i, n) => <div key={n}><span>{i.title ?? "Book"} · {i.format === "ebook" ? "E-copy" : "Hard copy"} × {i.qty}</span><span>{money(i.unit_price * i.qty, order.currency)}</span></div>)}</div>
@@ -140,7 +141,7 @@ export function CheckoutCancelled() {
   return (
     <section className="v-wrap v-narrow v-page">
       <Seo title="Payment cancelled" />
-      <h1 className="v-h1" style={{ fontSize: "clamp(2.4rem,6vw,4.6rem)" }}>Payment not completed</h1>
+      <Split as="h1" className="v-h1" style={{ fontSize: "clamp(2.4rem,6vw,4.6rem)" }} text="Payment not completed" />
       <p className="v-lead">You have not been charged. You can go back and try again whenever you are ready.</p>
       <div className="v-row" style={{ marginTop: "2rem" }}><Link to="/books" className="v-btn v-btn--ink v-btn--lg">Back to books</Link><Link to="/consulting" className="v-btn v-btn--ghost v-btn--lg">Consulting</Link></div>
     </section>

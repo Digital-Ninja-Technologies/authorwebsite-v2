@@ -6,6 +6,7 @@ import { Seo } from "../components/Seo";
 import { money, useAsync } from "../lib";
 import { Arrow, Cover, Endorsements, Loading } from "../site/ui";
 import { track } from "../analytics";
+import { Split } from "../site/Split";
 
 export default function Book() {
   const { slug = "" } = useParams();
@@ -36,7 +37,7 @@ export default function Book() {
           <div className="v-bd__st"><Cover book={book} index={idx} /></div>
           <div className="v-bd__in">
             {book.series && <p className="v-tag"><i />{book.series}</p>}
-            <h1 className="v-h1">{book.title}</h1>
+            <Split as="h1" className="v-h1" text={book.title} />
             {book.subtitle && <p className="v-lead" style={{ color: "var(--v-ink)" }}>{book.subtitle}</p>}
             <p className="v-lead">{book.description}</p>
             <fieldset style={{ border: 0, padding: 0, margin: "2rem 0 0" }}>
@@ -68,7 +69,7 @@ export default function Book() {
       <Endorsements items={endorsements ?? []} bookId={book.id} />
       {more.length > 0 && (
         <section className="v-sec v-sec--tight"><div className="v-wrap">
-          <div className="v-head2"><div><h2 className="v-h2" style={{ fontSize: "clamp(1.8rem,3.4vw,2.8rem)" }}>More on the subject</h2></div><Link to="/books" className="v-link">All books <Arrow /></Link></div>
+          <div className="v-head2"><div><Split as="h2" className="v-h2" style={{ fontSize: "clamp(1.8rem,3.4vw,2.8rem)" }} text="More on the subject" /></div><Link to="/books" className="v-link">All books <Arrow /></Link></div>
           <div className="v-grid">{more.map((b) => (
             <article key={b.id} className="v-shop v-rv">
               <Link to={`/books/${b.slug}`} className="v-shop__st" aria-hidden="true" tabIndex={-1}><Cover book={b} index={(all ?? []).indexOf(b)} alt={false} /></Link>

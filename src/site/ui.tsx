@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Book, Endorsement } from "../api";
+import { Split } from "./Split";
 
 export const Arrow = () => <svg className="v-arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
 export const PlayIcon = () => <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7L0 14z" /></svg>;
@@ -36,7 +37,7 @@ export function Endorsements({ items, bookId }: { items: Endorsement[]; bookId?:
   return (
     <section className="v-sec v-sec--tight" aria-labelledby="endorse-h">
       <div className="v-wrap">
-        <div className="v-head2"><div><p className="v-eye">Endorsements</p><h2 id="endorse-h" className="v-h2">What senior<br />leaders say.</h2></div></div>
+        <div className="v-head2"><div><p className="v-eye">Endorsements</p><Split as="h2" id="endorse-h" className="v-h2" text="What senior\nleaders say." /></div></div>
         <div className="v-quotes">
           {list.map((e) => (
             <blockquote key={e.id} className="v-quote v-rv"><p>{e.quote}</p><cite><b>{e.reviewer_name}</b>{e.reviewer_title}, {e.organisation}</cite></blockquote>

@@ -6,6 +6,7 @@ import Chain from "../site/Chain";
 import { PostCard, PostArt } from "../site/blog";
 import { Arrow, Cover, Endorsements, PlayIcon } from "../site/ui";
 import { track } from "../analytics";
+import { Split } from "../site/Split";
 
 const topics = ["Due diligence", "Tiering by impact", "Fourth parties", "Concentration risk", "Exit planning", "SOC 2 & ISO 27001", "Outsourcing regulation", "Operational resilience", "Board reporting", "Contract controls", "Continuous monitoring"];
 const who = [
@@ -39,7 +40,7 @@ export default function Home() {
       <section className="v-hero">
         <div className="v-wrap v-hero__grid">
           <div className="v-hero__copy">
-            <h1 className="v-h1">Risk doesn’t stop at your front door.</h1>
+            <Split as="h1" className="v-h1" text="Risk doesn’t stop at your front door." />
             <p className="v-lead">Books, a podcast and advisory for the people who answer for supplier, vendor and outsourcing risk.</p>
             <div className="v-row">
               <Link to="/books" className="v-btn v-btn--ink v-btn--lg">Explore the books <Arrow /></Link>
@@ -65,7 +66,7 @@ export default function Home() {
         <section className="v-sec" id="books" aria-labelledby="books-h">
           <div className="v-wrap">
             <div className="v-head2">
-              <div><p className="v-eye">Third-party risk knowledge</p><h2 id="books-h" className="v-h2">Every book,<br />one subject.</h2></div>
+              <div><p className="v-eye">Third-party risk knowledge</p><Split as="h2" id="books-h" className="v-h2" text="Every book,\none subject." /></div>
               <p className="v-mute">Read a free chapter of any book before you buy. E-copy or hard copy.</p>
             </div>
             <div className="v-books">
@@ -95,7 +96,7 @@ export default function Home() {
       {/* WHO */}
       <section className="v-sec v-sec--tight" aria-labelledby="who-h">
         <div className="v-wrap">
-          <div className="v-head2"><div><p className="v-eye">Who it’s for</p><h2 id="who-h" className="v-h2">Wherever you are<br />in the work.</h2></div></div>
+          <div className="v-head2"><div><p className="v-eye">Who it’s for</p><Split as="h2" id="who-h" className="v-h2" text="Wherever you are\nin the work." /></div></div>
           <div className="v-who">
             {who.map(([k, t, d], i) => (
               <article key={k} className="v-rv"><span className="v-who__n">0{i + 1}</span><small>{k}</small><h3 className="v-h3">{t}</h3><p>{d}</p></article>
@@ -112,7 +113,7 @@ export default function Home() {
           <div className="v-wrap v-pod">
             <div className="v-pod__copy">
               <p className="v-eye">The podcast</p>
-              <h2 id="pod-h" className="v-h2" style={{ fontSize: "clamp(2.2rem, 4vw, 3.6rem)" }}>The conversations behind the chapters.</h2>
+              <Split as="h2" id="pod-h" className="v-h2" style={{ fontSize: "clamp(2.2rem, 4vw, 3.6rem)" }} text="The conversations behind the chapters." />
               <p className="v-lead">Watch the full video conversations, or listen to short audio chapter reviews on the go.</p>
               <div className="v-eps">
                 {eps.map((e) => (
@@ -141,7 +142,7 @@ export default function Home() {
         <section className="v-sec" id="insights" aria-labelledby="ins-h">
           <div className="v-wrap">
             <div className="v-head2">
-              <div><p className="v-eye">The blog</p><h2 id="ins-h" className="v-h2">Short, sharp<br />and practical.</h2></div>
+              <div><p className="v-eye">The blog</p><Split as="h2" id="ins-h" className="v-h2" text="Short, sharp\nand practical." /></div>
               <Link to="/blog" className="v-link">All articles <Arrow /></Link>
             </div>
             <div className="v-posts">{posts.slice(0, 3).map((p) => <PostCard key={p.id} post={p} />)}</div>
@@ -157,7 +158,7 @@ export default function Home() {
               <div className="v-author__ph">{site.author_photo_url && <img src={site.author_photo_url} alt={`Portrait of ${site.author_name}`} />}</div>
               <div className="v-author__tx">
                 <p className="v-eye">The author</p>
-                <h2 id="author-h" className="v-h2">{site.author_name}</h2>
+                <Split as="h2" id="author-h" className="v-h2" text={site.author_name} />
                 <p className="v-lead">{site.author_bio}</p>
                 <Link to="/author" className="v-btn v-btn--ink v-btn--lg">About {site.author_name.split(" ")[0]} <Arrow /></Link>
               </div>
@@ -172,7 +173,7 @@ export default function Home() {
           <div className="v-cta v-rv">
             <div>
               <p className="v-eye">{consulting}</p>
-              <h2 id="adv-h" className="v-h2">Take it inside your organisation.</h2>
+              <Split as="h2" id="adv-h" className="v-h2" text="Take it inside your organisation." />
               <p className="v-lead">Programme design, assurance reviews and board briefings from the author, tailored to your suppliers and your regulator.</p>
               <div className="v-row"><Link to="/consulting" className="v-btn v-btn--ink v-btn--lg" onClick={cta("home_advisory")}>Start a conversation <Arrow /></Link></div>
             </div>

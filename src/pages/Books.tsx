@@ -5,6 +5,7 @@ import { ErrorBox } from "../components/ui";
 import { Seo } from "../components/Seo";
 import { money, useAsync } from "../lib";
 import { Arrow, Cover, Loading } from "../site/ui";
+import { Split } from "../site/Split";
 
 type Sort = "latest" | "title" | "low" | "high";
 const PER = [12, 24, 48];
@@ -52,7 +53,7 @@ export default function Books() {
     <section className="v-wrap v-page">
       <Seo title="Books" description="Books on third-party risk management, as e-copies and hard copies." />
       <nav className="v-crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span>Books</span></nav>
-      <h1 className="v-h1">Books</h1>
+      <Split as="h1" className="v-h1" text="Books" />
       <p className="v-lead">One subject, written for practitioners. Every book has a free chapter you can read before you buy.</p>
 
       <div className="v-bar2">

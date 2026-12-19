@@ -6,6 +6,7 @@ import { Seo } from "../components/Seo";
 import { money, sanitize, useAsync } from "../lib";
 import { Arrow, Cover, Loading } from "../site/ui";
 import { track } from "../analytics";
+import { Split } from "../site/Split";
 
 export default function Sample() {
   const { slug = "" } = useParams();
@@ -20,7 +21,7 @@ export default function Sample() {
   if (loading) return <Loading />;
   if (error || !book) return <div className="v-wrap v-page"><ErrorBox message={error ?? "Book not found"} /></div>;
   if (!book.sample_chapter_html) return (
-    <section className="v-wrap v-narrow v-page"><h1 className="v-h1" style={{ fontSize: "clamp(2.2rem,5vw,3.6rem)" }}>No sample available yet</h1>
+    <section className="v-wrap v-narrow v-page"><Split as="h1" className="v-h1" style={{ fontSize: "clamp(2.2rem,5vw,3.6rem)" }} text="No sample available yet" />
       <p className="v-lead">A free chapter for this book has not been published.</p>
       <div className="v-row" style={{ marginTop: "2rem" }}><Link to={`/books/${book.slug}`} className="v-btn v-btn--ink">Back to the book</Link></div></section>
   );
@@ -33,7 +34,7 @@ export default function Sample() {
       <section className="v-wrap v-page">
         <nav className="v-crumbs" aria-label="Breadcrumb"><Link to="/books">Books</Link><span aria-hidden="true">/</span><Link to={`/books/${book.slug}`}>{book.title}</Link><span aria-hidden="true">/</span><span>Free chapter</span></nav>
         <p className="v-tag" style={{ marginTop: "2rem" }}><i />Free sample chapter</p>
-        <h1 className="v-h1" style={{ fontSize: "clamp(2.4rem, 6vw, 5rem)", maxWidth: "16ch" }}>{book.sample_chapter_title || "Sample chapter"}</h1>
+        <Split as="h1" className="v-h1" style={{ fontSize: "clamp(2.4rem, 6vw, 5rem)", maxWidth: "16ch" }} text={book.sample_chapter_title || "Sample chapter"} />
         <p className="v-lead">From <Link to={`/books/${book.slug}`} className="v-link"><b>{book.title}</b></Link>{book.subtitle && `: ${book.subtitle}`}</p>
       </section>
       <section className="v-wrap" style={{ paddingTop: "2rem" }}>
@@ -42,7 +43,7 @@ export default function Sample() {
             <div className="v-prose" dangerouslySetInnerHTML={{ __html: sanitize(book.sample_chapter_html) }} />
             <div className="v-end">
               <p className="v-eye">End of preview</p>
-              <h2 className="v-h2" style={{ fontSize: "clamp(2rem,4.5vw,3.4rem)" }}>Keep reading.</h2>
+              <Split as="h2" className="v-h2" style={{ fontSize: "clamp(2rem,4.5vw,3.4rem)" }} text="Keep reading." />
               <p>The full book continues with {book.contents.slice(1, 3).join(", ").toLowerCase() || "the rest of the lifecycle"} and more.</p>
               <div className="v-row" style={{ justifyContent: "center" }}>
                 <button className="v-btn v-btn--signal v-btn--lg" onClick={() => buy("ebook")}>Buy the e-copy <Arrow /></button>
