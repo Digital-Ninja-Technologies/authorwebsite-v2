@@ -1,0 +1,132 @@
+/* Dashboard v2: same canvas, ink and signal accent as the public site. Scoped to admin + login + dialogs. */
+.admin, .login, .dialog-backdrop {
+  --paper: #F7F6F2; --paper-2: #FFFFFF; --paper-3: #F0EEE8;
+  --ink: #0C0D10; --ink-2: #17191F; --ink-3: #23262E;
+  --brass: #FF4A1C; --brass-dp: #D93A10; --brass-lt: #FF8B6E;
+  --rule: rgba(12,13,16,.12); --rule-soft: rgba(12,13,16,.07); --rule-dark: rgba(247,246,242,.14);
+  --muted: rgba(12,13,16,.58); --ok: #17905C; --danger: #D8381F;
+  --a-ease: cubic-bezier(.2,.7,.1,1);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink);
+}
+
+/* ---- shell ---- */
+.admin { grid-template-columns: 264px minmax(0, 1fr); gap: 14px; padding: 14px; background: var(--paper); }
+.admin-side { background: var(--ink); color: #F7F6F2; border-radius: 30px; padding: 1.5rem 1rem 1rem; height: calc(100vh - 28px); top: 14px; display: flex; flex-direction: column; overflow: auto; }
+.admin-side .wordmark { display: flex; align-items: center; gap: .75rem; margin: 0 .6rem 1.8rem; font-weight: 500; font-size: 1.3rem; letter-spacing: -.04em; }
+.admin-side .wordmark > span { display: block; line-height: 1.05; }
+.admin-side .wordmark small { display: block; margin-top: .25rem; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(247,246,242,.5); font-weight: 400; }
+.admin-links { display: grid; gap: 4px; }
+.admin-side a { display: flex; align-items: center; gap: .8rem; padding: .72rem .95rem; border-radius: 999px; border: 0; margin: 0; color: rgba(247,246,242,.72); font-size: .92rem; font-weight: 500; letter-spacing: -.01em; text-transform: none; font-family: inherit; transition: background .25s var(--a-ease), color .25s var(--a-ease), transform .25s var(--a-ease); }
+.admin-side a svg { flex: none; opacity: .85; }
+.admin-side a:hover { background: rgba(247,246,242,.08); color: #fff; }
+.admin-side a.active { background: #F7F6F2; color: var(--ink); }
+.admin-side a.active svg { color: var(--brass); opacity: 1; }
+.admin-foot { margin-top: auto; padding-top: 1.2rem; display: grid; gap: 4px; border-top: 1px solid var(--rule-dark); }
+.admin-foot a { color: rgba(247,246,242,.6); font-size: .86rem; }
+.admin-main { padding: clamp(1.2rem, 2.6vw, 2.4rem) clamp(.6rem, 2.4vw, 2.2rem) 3rem; min-width: 0; }
+.admin-head { margin-bottom: 1.8rem; align-items: flex-end; gap: 1.2rem; }
+.admin-head h1 { font-size: clamp(2.1rem, 3.6vw, 3.1rem); font-weight: 500; letter-spacing: -.055em; line-height: 1; }
+.admin-head h1::before { content: ""; display: block; width: 28px; height: 4px; border-radius: 4px; background: var(--brass); margin-bottom: .85rem; }
+
+/* ---- surfaces ---- */
+.admin .card, .dialog { background: #fff; border: 1px solid var(--rule-soft); border-radius: 28px; padding: clamp(1.2rem, 2.2vw, 1.8rem); box-shadow: 0 1px 0 rgba(12,13,16,.03), 0 18px 40px -28px rgba(12,13,16,.18); }
+.admin .stack > * + * { margin-top: 1.1rem; }
+.admin .muted, .login .muted { color: var(--muted); }
+.admin h2 { font-weight: 500; letter-spacing: -.04em; }
+.admin h3 { font-weight: 500; letter-spacing: -.03em; }
+.admin .mono, .admin .eyebrow { font-family: inherit; letter-spacing: .08em; font-size: .7rem; }
+.admin hr { border: 0; border-top: 1px solid var(--rule-soft); }
+
+/* ---- buttons ---- */
+.admin .btn, .login .btn, .dialog .btn { --btn-bg: var(--ink); --btn-fg: #F7F6F2; --btn-bd: var(--ink); border-radius: 999px; padding: .82rem 1.35rem; font: 500 .9rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.01em; text-transform: none; transition: transform .3s var(--a-ease), background .25s, border-color .25s, box-shadow .3s; }
+.admin .btn:hover, .login .btn:hover, .dialog .btn:hover { background: var(--brass); border-color: var(--brass); color: #fff; transform: translateY(-1px); box-shadow: 0 10px 24px -12px rgba(255,74,28,.7); }
+.admin .btn.ghost, .admin .btn.secondary, .dialog .btn.ghost { --btn-bg: transparent; --btn-fg: var(--ink); --btn-bd: var(--rule); background: transparent; }
+.admin .btn.ghost:hover, .admin .btn.secondary:hover, .dialog .btn.ghost:hover { background: var(--ink); border-color: var(--ink); color: #F7F6F2; box-shadow: none; }
+.admin .btn.danger, .dialog .btn.danger { --btn-bg: transparent; --btn-fg: var(--danger); --btn-bd: rgba(216,56,31,.45); background: transparent; }
+.admin .btn.danger:hover, .dialog .btn.danger:hover { background: var(--danger); border-color: var(--danger); color: #fff; box-shadow: none; }
+.admin .btn.brass { --btn-bg: var(--brass); --btn-fg: #fff; --btn-bd: var(--brass); }
+.admin .btn.small, .dialog .btn.small { padding: .55rem .95rem; font-size: .8rem; }
+.admin .btn[disabled], .login .btn[disabled] { opacity: .5; transform: none; box-shadow: none; }
+
+/* ---- forms ---- */
+.admin .field label, .login .field label, .dialog .field label { font-family: inherit; font-size: .78rem; font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--ink); }
+.admin .field input, .admin .field select, .admin .field textarea, .admin .input,
+.login .field input, .dialog .field input, .dialog .field select, .dialog .input { background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: .85rem 1rem; font-size: .95rem; transition: border-color .2s, box-shadow .2s; }
+.admin .field textarea { border-radius: 20px; }
+.admin .field input:hover, .admin .field select:hover, .admin .field textarea:hover, .admin .input:hover { border-color: rgba(12,13,16,.28); }
+.admin .field input:focus, .admin .field select:focus, .admin .field textarea:focus, .admin .input:focus, .login .field input:focus, .dialog .field input:focus, .dialog .input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px rgba(255,74,28,.18); }
+.admin .field .hint { font-size: .78rem; } .admin .field .err { font-size: .8rem; }
+.admin select, .admin .field select, .dialog select { padding-right: 2.6rem; }
+.admin .form-grid { gap: 0 1.4rem; }
+.admin .editor { background: #fff; border: 1px solid var(--rule); border-radius: 20px; padding: 1.2rem 1.3rem; } .admin .editor:focus { outline: none; box-shadow: 0 0 0 4px rgba(255,74,28,.18); border-color: var(--ink); }
+.admin .editor-toolbar { gap: .4rem; }
+.admin .alert { border-radius: 18px; border: 1px solid var(--rule-soft); background: #fff; padding: .95rem 1.2rem; }
+.admin .alert.ok { border-color: rgba(23,144,92,.4); background: rgba(23,144,92,.07); color: var(--ok); }
+.admin .alert.error { background: rgba(216,56,31,.06); }
+.admin .switch span { background: rgba(12,13,16,.2); } .admin .switch input:checked + span { background: var(--brass); }
+
+/* ---- tables ---- */
+.admin .table-wrap { background: #fff; border: 1px solid var(--rule-soft); border-radius: 28px; box-shadow: 0 18px 40px -30px rgba(12,13,16,.2); }
+.admin table { font-size: .93rem; }
+.admin th { background: transparent; font-family: inherit; font-size: .7rem; font-weight: 500; letter-spacing: .1em; padding: 1.1rem 1.2rem .8rem; border-bottom: 1px solid var(--rule); }
+.admin td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--rule-soft); vertical-align: middle; }
+.admin tbody tr { transition: background .2s; } .admin tbody tr:hover { background: rgba(247,246,242,.7); }
+.admin td a { color: var(--ink); font-weight: 500; text-decoration-color: rgba(12,13,16,.25); text-underline-offset: 3px; } .admin td a:hover { color: var(--brass-dp); }
+.admin .cover-thumb { border-radius: 10px; border: 0; box-shadow: 0 8px 18px -10px rgba(12,13,16,.45); }
+
+/* ---- badges ---- */
+.admin .badge { font-family: inherit; font-size: .7rem; font-weight: 500; letter-spacing: .02em; text-transform: capitalize; padding: .28rem .75rem; border-radius: 999px; border: 0; background: rgba(12,13,16,.07); color: var(--muted); }
+.admin .badge.published, .admin .badge.paid, .admin .badge.handled, .admin .badge.delivered, .admin .badge.succeeded { background: rgba(23,144,92,.12); color: var(--ok); }
+.admin .badge.draft, .admin .badge.new, .admin .badge.to_ship, .admin .badge.pending { background: rgba(255,74,28,.12); color: var(--brass-dp); }
+.admin .badge.failed, .admin .badge.cancelled, .admin .badge.refunded { background: rgba(216,56,31,.1); color: var(--danger); }
+
+/* ---- stats + chart ---- */
+.admin .kpis { background: none; border: 0; gap: 12px; margin-bottom: 1.4rem; }
+.admin .kpi { background: #fff; border: 1px solid var(--rule-soft); border-radius: 26px; padding: 1.3rem 1.4rem; transition: transform .35s var(--a-ease), box-shadow .35s var(--a-ease); }
+.admin .kpi:hover { transform: translateY(-3px); box-shadow: 0 22px 36px -26px rgba(12,13,16,.35); }
+.admin .kpi span { font-size: .72rem; letter-spacing: .04em; text-transform: none; font-weight: 500; margin-bottom: .7rem; }
+.admin .kpi strong { font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 500; letter-spacing: -.05em; line-height: 1; }
+.admin .chart { background: #fff; border: 1px solid var(--rule-soft); border-radius: 28px; padding: 1.4rem 1.5rem; }
+.admin .chart figcaption { font-size: .78rem; font-weight: 500; letter-spacing: .02em; text-transform: none; }
+.admin .chart__col span { border-radius: 10px 10px 4px 4px; background: var(--ink); transition: background .2s, transform .3s var(--a-ease); transform-origin: bottom; } .admin .chart__col:hover span { background: var(--brass); }
+.admin .cat-list { border-radius: 18px; border: 1px solid var(--rule); }
+
+/* ---- dialogs ---- */
+.dialog-backdrop { background: rgba(12,13,16,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: a-fade .25s ease both; }
+.dialog { max-width: 460px; border-radius: 32px; padding: 1.8rem; box-shadow: 0 40px 80px -30px rgba(12,13,16,.55); animation: a-pop .4s var(--a-ease) both; }
+.dialog h2, .dialog h3 { font-weight: 500; letter-spacing: -.04em; }
+@keyframes a-fade { from { opacity: 0; } } @keyframes a-pop { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+
+/* ---- page entrance ---- */
+.admin-main > * { animation: a-in .6s var(--a-ease) both; } .admin-main > *:nth-child(2) { animation-delay: .06s; } .admin-main > *:nth-child(3) { animation-delay: .12s; } .admin-main > *:nth-child(n+4) { animation-delay: .18s; }
+@keyframes a-in { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---- login ---- */
+.login { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); padding: 14px; gap: 14px; background: var(--paper); place-items: stretch; }
+.login__art { position: relative; background: var(--ink); color: #F7F6F2; border-radius: 36px; overflow: hidden; display: flex; align-items: flex-end; padding: clamp(1.8rem, 4vw, 3.4rem); min-height: calc(100vh - 28px); }
+.login__art svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .95; }
+.login__art h2 { position: relative; font-size: clamp(2.4rem, 5vw, 4.6rem); font-weight: 500; letter-spacing: -.06em; line-height: .95; }
+.login__card { place-self: center; width: min(100%, 430px); padding: clamp(1rem, 3vw, 2rem); display: grid; gap: .2rem; animation: a-in .7s var(--a-ease) both; }
+.login__card h1 { font-size: clamp(2rem, 3.6vw, 2.8rem); font-weight: 500; letter-spacing: -.055em; line-height: 1; margin: 1.6rem 0 .6rem; }
+.login__card > .muted { margin-bottom: 1.4rem; }
+.login__back { margin-top: 1.3rem; font-size: .86rem; color: var(--muted); text-align: center; text-decoration: none; } .login__back:hover { color: var(--ink); }
+.login .alert { border-radius: 16px; }
+
+/* ---- responsive ---- */
+@media (max-width: 960px) {
+  .admin { grid-template-columns: minmax(0, 1fr); padding: 10px; }
+  .admin-side { position: sticky; top: 10px; z-index: 40; height: auto; flex-direction: row; align-items: center; gap: .6rem; padding: .7rem .8rem; border-radius: 26px; overflow: visible; }
+  .admin-side .wordmark { margin: 0; flex: none; } .admin-side .wordmark small { display: none; }
+  .admin-links { display: flex; overflow-x: auto; scrollbar-width: none; flex: 1; } .admin-links::-webkit-scrollbar { display: none; }
+  .admin-side a { padding: .6rem .85rem; white-space: nowrap; } .admin-links a svg, .admin-foot a svg { display: none; }
+  .admin-foot { margin: 0; padding: 0; border: 0; display: flex; flex: none; } .admin-foot a:first-child { display: none; }
+  .admin-main { padding: 1.4rem .4rem 3rem; }
+  .login { grid-template-columns: 1fr; } .login__art { min-height: 220px; border-radius: 28px; } .login__art h2 { font-size: 2.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .admin-main > *, .login__card, .dialog, .dialog-backdrop { animation: none !important; } }
+
+/* ---- fixes ---- */
+.admin td.row { display: table-cell; white-space: nowrap; } .admin td.row > * { margin: .15rem .4rem .15rem 0; vertical-align: middle; }
+.admin input[type="checkbox"], .admin input[type="radio"] { accent-color: var(--brass); }
+.admin .field input[type="checkbox"], .admin label input[type="checkbox"] { width: 1.05rem; height: 1.05rem; padding: 0; border-radius: 6px; vertical-align: -.2em; margin-right: .5rem; }
+@media (max-width: 960px) { .admin-head > .row { width: 100%; } .admin-head .row select, .admin-head .row .input { flex: 1; min-width: 0; } .admin .form-grid { grid-template-columns: 1fr; } }
