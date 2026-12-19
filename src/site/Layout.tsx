@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { api, type SiteSettings } from "../api";
 import { track, trackPage } from "../analytics";
 import { Arrow } from "./ui";
+import { Preloader } from "./Preloader";
 
 export function Brand() {
   return <Link to="/" className="v-brand" aria-label="TPRM, home"><b>TPRM</b><small>Third-party risk</small></Link>;
@@ -26,6 +27,7 @@ export function SiteContext() {
 
   return (
     <div className="v2">
+      <Preloader />
       <a className="v-skip" href="#main">Skip to content</a>
       <header className={`v-head${scrolled ? " is-scrolled" : ""}`}>
         <div className="v-bar">

@@ -388,3 +388,29 @@ body:has(.v2) { background: #F7F6F2; }
 @media (prefers-reduced-motion: reduce) {
   .v2 .sw__i, .v2 .v-hero__copy > *, .v2 .v-page > .v-lead, .v2 .v-hero2 .v-lead, .v2 .v-eye::before { animation: none !important; transform: none !important; opacity: 1 !important; }
 }
+
+/* ---- Pre-loader ---- */
+.v-pre { position: fixed; inset: 0; z-index: 9999; background: #0C0D10; color: #F7F6F2; display: grid; grid-template-rows: 1fr auto; padding: clamp(1.4rem, 3vw, 2.4rem); overflow: hidden; border-bottom-left-radius: 0; border-bottom-right-radius: 0; transition: transform .95s cubic-bezier(.76, 0, .24, 1), border-radius .95s cubic-bezier(.76, 0, .24, 1); will-change: transform; }
+.v-pre.is-out { transform: translateY(-101%); border-bottom-left-radius: 50% 12vh; border-bottom-right-radius: 50% 12vh; }
+.v-pre__mid { place-self: center; display: grid; justify-items: center; gap: 1.1rem; transition: opacity .4s ease, transform .6s cubic-bezier(.76, 0, .24, 1); }
+.v-pre.is-out .v-pre__mid { opacity: 0; transform: translateY(-24px); }
+.v-pre__svg { width: clamp(180px, 26vw, 280px); overflow: visible; }
+.v-pre__l { fill: none; stroke: rgba(247, 246, 242, .5); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: v-pre-draw 1.4s cubic-bezier(.65, 0, .35, 1) .15s forwards; }
+.v-pre__l--s { stroke: #FF4A1C; stroke-width: 2.2; animation-delay: .9s; animation-duration: .7s; }
+.v-pre__n { fill: #F7F6F2; transform-box: fill-box; transform-origin: center; transform: scale(0); animation: v-pre-pop .5s cubic-bezier(.34, 1.56, .64, 1) forwards; animation-delay: calc(.2s + var(--k) * .26s); }
+.v-pre__n--s { fill: #FF4A1C; }
+.v-pre__word { display: flex; font-size: clamp(3rem, 8vw, 5.4rem); font-weight: 500; letter-spacing: -.06em; line-height: 1; overflow: hidden; padding-bottom: .1em; }
+.v-pre__word span { display: inline-block; transform: translateY(105%); animation: v-word .9s cubic-bezier(.2, .7, .1, 1) forwards; animation-delay: calc(.35s + var(--i) * 80ms); }
+.v-pre__sub { font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: rgba(247, 246, 242, .55); opacity: 0; animation: v-fade .8s cubic-bezier(.2, .7, .1, 1) .9s forwards; }
+.v-pre__foot { display: flex; align-items: center; gap: 1.2rem; transition: opacity .3s ease; }
+.v-pre.is-out .v-pre__foot { opacity: 0; }
+.v-pre__bar { flex: 1; height: 1px; background: rgba(247, 246, 242, .18); overflow: hidden; }
+.v-pre__bar > span { display: block; height: 100%; background: #FF4A1C; transform-origin: left; transform: scaleX(0); }
+.v-pre__count { font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -.04em; font-variant-numeric: tabular-nums; display: inline-flex; align-items: baseline; gap: .1em; min-width: 3.2ch; justify-content: flex-end; }
+.v-pre__count i { font-style: normal; font-size: .5em; color: rgba(247, 246, 242, .55); }
+@keyframes v-pre-draw { to { stroke-dashoffset: 0; } }
+@keyframes v-pre-pop { to { transform: scale(1); } }
+
+/* hold page motion until the curtain lifts */
+html[data-loading] .v2 .v-hero__copy > .v-lead, html[data-loading] .v2 .v-hero__copy > .v-row, html[data-loading] .v2 .v-hero__copy > .v-by, html[data-loading] .v2 .v-page > .v-lead, html[data-loading] .v2 .v-hero2 .v-lead, html[data-loading] .v2 .v-eye::before { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .v-pre { display: none; } }

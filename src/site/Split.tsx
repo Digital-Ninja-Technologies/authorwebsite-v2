@@ -8,11 +8,17 @@ export function Split({ text, as = "h2", className, style, id, delay = 0 }: {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (!("IntersectionObserver" in window)) { el.dataset.play = ""; return; }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.dataset.play = ""; io.disconnect(); } }, { threshold: 0.2 });
-    io.observe(el);
-    const safety = window.setTimeout(() => { el.dataset.play = ""; }, 2500);
-    return () => { io.disconnect(); window.clearTimeout(safety); };
+    let io: IntersectionObserver | undefined; let safety = 0;
+    const start = () => {
+      if (!("IntersectionObserver" in window)) { el.dataset.play = ""; return; }
+      io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.dataset.play = ""; io?.disconnect(); } }, { threshold: 0.2 });
+      io.observe(el);
+      safety = window.setTimeout(() => { el.dataset.play = ""; }, 2500);
+    };
+    // wait for the pre-loader curtain, if one is showing
+    const waiting = document.documentElement.hasAttribute("data-loading");
+    if (waiting) window.addEventListener("v:ready", start, { once: true }); else start();
+    return () => { window.removeEventListener("v:ready", start); io?.disconnect(); window.clearTimeout(safety); };
   }, []);
   const src = text ?? "";
   let n = 0;
