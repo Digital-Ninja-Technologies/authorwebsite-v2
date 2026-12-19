@@ -39,7 +39,6 @@ export default function Home() {
       <section className="v-hero">
         <div className="v-wrap v-hero__grid">
           <div className="v-hero__copy">
-            <p className="v-tag"><i />Third-party risk, explained</p>
             <h1 className="v-h1">Risk doesn’t stop at your front door.</h1>
             <p className="v-lead">Books, a podcast and advisory for the people who answer for supplier, vendor and outsourcing risk.</p>
             <div className="v-row">
