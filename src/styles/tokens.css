@@ -1,0 +1,32 @@
+/* Design tokens. Default = editorial ink / paper / brass. Alt theme: [data-theme="blue-white"]. */
+:root, [data-theme="dark-gold"] {
+  --ink: #0B1F22; --ink-2: #123034; --ink-3: #1B4247;
+  --paper: #EFEDE6; --paper-2: #F6F4EE; --paper-3: #E3E0D4;
+  --brass: #B4863F; --brass-lt: #D8B47B; --brass-dp: #8C6528; --teal: #2C6A66;
+  --rule: rgba(11,31,34,.16); --rule-soft: rgba(11,31,34,.09); --rule-dark: rgba(239,237,230,.18);
+  --muted: rgba(11,31,34,.64); --muted-dark: rgba(239,237,230,.68);
+  --danger: #a73a2d; --ok: #2c6a4a;
+}
+[data-theme="blue-white"] {
+  --ink: #0F1F38; --ink-2: #172a4a; --ink-3: #1f3a6b;
+  --paper: #F4F7FB; --paper-2: #FFFFFF; --paper-3: #E4EAF3;
+  --brass: #2F63BF; --brass-lt: #8FB0E8; --brass-dp: #1F4FA3; --teal: #2C6A8A;
+  --rule: rgba(15,31,56,.16); --rule-soft: rgba(15,31,56,.09); --rule-dark: rgba(244,247,251,.18);
+  --muted: rgba(15,31,56,.64); --muted-dark: rgba(244,247,251,.68);
+}
+:root {
+  --display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --body: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --gut: clamp(20px, 5vw, 64px); --maxw: 1240px; --ease: cubic-bezier(.22,.61,.36,1);
+  /* aliases used by dashboard + forms */
+  --bg: var(--paper); --surface: var(--paper-2); --surface-2: var(--paper-3); --border: var(--rule);
+  --text: var(--ink); --accent: var(--brass-dp); --accent-ink: #fff; --radius: 2px;
+  --font-display: var(--display); --font-body: var(--body);
+}
+/* dark sections re-point the aliases */
+.dark {
+  --bg: var(--ink); --surface: var(--ink-2); --surface-2: var(--ink-3); --border: var(--rule-dark);
+  --text: var(--paper); --muted: var(--muted-dark); --accent: var(--brass-lt); --accent-ink: var(--ink);
+  background: var(--ink); color: var(--paper);
+}
