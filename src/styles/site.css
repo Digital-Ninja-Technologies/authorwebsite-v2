@@ -414,3 +414,11 @@ body:has(.v2) { background: #F7F6F2; }
 /* hold page motion until the curtain lifts */
 html[data-loading] .v2 .v-hero__copy > .v-lead, html[data-loading] .v2 .v-hero__copy > .v-row, html[data-loading] .v2 .v-hero__copy > .v-by, html[data-loading] .v2 .v-page > .v-lead, html[data-loading] .v2 .v-hero2 .v-lead, html[data-loading] .v2 .v-eye::before { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .v-pre { display: none; } }
+
+/* Mobile: the filter bar becomes a tidy card instead of a wrapped pill */
+@media (max-width: 720px) {
+  .v-bar2 { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; border-radius: 28px; padding: 10px; }
+  .v-bar2 .v-search { grid-column: 1 / -1; flex: none; background: var(--v-bg); border-radius: 99px; }
+  .v-bar2 .v-sel, .v-bar2 .v-sel select { width: 100%; }
+  .v-bar2 .v-seg { grid-column: 1 / -1; justify-self: start; }
+}
