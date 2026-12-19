@@ -430,3 +430,9 @@ html[data-loading] .v2 .v-hero__copy > .v-lead, html[data-loading] .v2 .v-hero__
   .v-tabs { max-width: 100%; margin-block: 2rem 1.8rem; }
   .v-tabs button { white-space: nowrap; padding: .75rem 1rem; font-size: .9rem; gap: .45rem; }
 }
+
+/* Mobile: hero buttons run the full width */
+@media (max-width: 720px) {
+  .v-hero__copy .v-row { display: grid; grid-template-columns: 1fr; gap: .7rem; }
+  .v-hero__copy .v-row .v-btn { width: 100%; justify-content: center; }
+}
