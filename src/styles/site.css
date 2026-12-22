@@ -480,3 +480,7 @@ html[data-loading] .v2 .v-hero__copy > .v-lead, html[data-loading] .v2 .v-hero__
 .v2 .v-nb__chain { width: 100%; max-width: 320px; color: rgba(247,246,242,.5); }
 @media (max-width: 860px) { .v2 .v-nb__panel { grid-template-columns: 1fr; gap: 2rem; padding-top: 6rem; } .v2 .v-nb__links a em { font-size: clamp(2.2rem, 11vw, 3.6rem); } .v2 .v-nb__cta { display: none; } .v2 .v-nb__side { justify-content: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .v2 .v-nb__panel, .v2 .v-nb__links a em, .v2 .v-nb__side { transition-duration: .01s !important; transition-delay: 0s !important; } }
+
+/* more air between the top nav and the hero */
+.v-hero { padding-top: clamp(4.5rem, 8.5vw, 8rem); }
+.v2:has(.v-nb) main { padding-top: 4.5rem; }
