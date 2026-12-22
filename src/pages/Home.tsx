@@ -87,7 +87,7 @@ export default function Home() {
           <div className="v-head2"><div><p className="v-eye">Who it’s for</p><Split as="h2" id="who-h" className="v-h2" text="Wherever you are\nin the work." /></div></div>
           <div className="v-who">
             {who.map(([k, t, d], i) => (
-              <article key={k} className="v-rv"><span className="v-who__n">0{i + 1}</span><small>{k}</small><h3 className="v-h3">{t}</h3><p>{d}</p></article>
+              <article key={k} className="v-rv"><span className="v-who__n">0{i + 1}</span><small>{k}</small><h3 className="v-h3">{t}</h3><p>{d}</p><Link to="/blog" className="v-btn v-btn--ghost v-btn--sm v-who__btn">Read the blog <Arrow /></Link></article>
             ))}
           </div>
         </div>
