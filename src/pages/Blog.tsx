@@ -111,7 +111,7 @@ export function PostPage() {
       </div>
       {related.length > 0 && (
         <section className="v-sec"><div className="v-wrap">
-          <div className="v-head2"><div><Split as="h2" className="v-h2" style={{ fontSize: "clamp(1.9rem,3.6vw,3rem)" }} text="Keep reading" /></div><Link to="/blog" className="v-link">All articles <Arrow /></Link></div>
+          <div className="v-head2"><div><Split as="h2" className="v-h2" style={{ fontSize: "clamp(1.9rem,3.6vw,3rem)" }} text="Related Readings" /></div><Link to="/blog" className="v-link">All articles <Arrow /></Link></div>
           <div className="v-posts">{related.map((r) => <PostCard key={r.id} post={r} />)}</div>
         </div></section>
       )}
