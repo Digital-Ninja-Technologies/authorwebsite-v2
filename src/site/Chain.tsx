@@ -11,7 +11,7 @@ const p = (a: [number, number], b: [number, number]) => `M${a[0].toFixed(1)} ${a
 export default function Chain() {
   return (
     <div className="ch" role="img" aria-label="Diagram: a breach at a fourth-party supplier travels through your vendor and reaches you.">
-      <div className="ch__legend" aria-hidden="true"><span><b />You and your vendors</span><span><b className="s" />Exposure travelling</span></div>
+      <div className="ch__legend" aria-hidden="true"><span><b />Your organization and your vendor</span><span><b className="s" />Risk exposure travelling</span></div>
       <svg viewBox="0 0 600 600" aria-hidden="true">
         <g className="ch-spin">
           {R1.map((n, i) => <path key={"a" + i} className="ch-base" d={p([C, C], n)} />)}
