@@ -8,7 +8,6 @@ import { Arrow, Cover, Endorsements, PlayIcon } from "../site/ui";
 import { track } from "../analytics";
 import { Split } from "../site/Split";
 
-const topics = ["Due diligence", "Tiering by impact", "Fourth parties", "Concentration risk", "Exit planning", "SOC 2 & ISO 27001", "Outsourcing regulation", "Operational resilience", "Board reporting", "Contract controls", "Continuous monitoring"];
 const who = [
   ["Early career", "Entering the discipline", "You are moving into supplier risk, procurement, audit or compliance and need the whole lifecycle explained once, properly: intake, tiering, diligence, contract controls, monitoring and exit."],
   ["Practitioner", "Running the process now", "You already assess vendors and want better evidence, sharper questions and decisions you can defend when the regulator, the auditor or the board asks why."],
@@ -25,7 +24,6 @@ export default function Home() {
   const [books, endorsements, episodes, posts] = data ?? [[], [], [], []];
   const featured = books.filter((b) => b.featured).slice(0, FEATURED_LIMIT);
   const consulting = site?.consulting_label ?? "Consulting";
-  const name = site?.author_name ?? "";
   const cta = (from: string) => () => track("consulting_cta_click", { from });
   const video = episodes.filter((e) => e.type === "video");
   const hero = video[0] ?? episodes[0];
@@ -46,20 +44,10 @@ export default function Home() {
               <Link to="/books" className="v-btn v-btn--ink v-btn--lg">Explore the books <Arrow /></Link>
               <Link to="/podcast" className="v-btn v-btn--ghost v-btn--lg">Listen to the podcast</Link>
             </div>
-            {name && (
-              <div className="v-by">
-                {site?.author_photo_url && <img src={site.author_photo_url} alt="" />}
-                <span><b>By {name}</b>{site?.tagline}</span>
-              </div>
-            )}
           </div>
           <Chain />
         </div>
       </section>
-
-      <div className="v-marq" aria-hidden="true">
-        <div className="v-marq__t">{[...topics, ...topics].map((t, i) => <span key={i}>{t}</span>)}</div>
-      </div>
 
       {/* BOOKS */}
       {featured.length > 0 && (
