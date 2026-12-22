@@ -123,6 +123,19 @@ export interface Post {
   updated_at: string;
 }
 
+export type ReviewStatus = "pending" | "approved";
+export interface Review {
+  id: string;
+  book_id: string;
+  reviewer_name: string;
+  rating: number; // 1-5
+  title?: string;
+  comment: string;
+  created_at: string;
+  status: ReviewStatus; // new reviews arrive "pending" and only show publicly once approved
+}
+export type ReviewInput = Pick<Review, "book_id" | "reviewer_name" | "rating" | "title" | "comment">;
+
 export interface Endorsement {
   id: string;
   reviewer_name: string;
@@ -163,6 +176,8 @@ export interface Api {
   getPost(slug: string): Promise<Post>;
   getEndorsements(): Promise<Endorsement[]>;
   getSite(): Promise<SiteSettings>;
+  getReviews(bookId: string): Promise<Review[]>; // approved only
+  createReview(input: ReviewInput): Promise<void>; // saved as pending
   createEnquiry(input: EnquiryInput): Promise<void>;
   createCheckout(input: CheckoutInput): Promise<{ checkout_url: string }>;
   getOrderBySession(sessionId: string): Promise<Order>;
@@ -193,6 +208,9 @@ export interface Api {
   adminEndorsements(): Promise<Endorsement[]>;
   saveEndorsement(e: Partial<Endorsement>): Promise<Endorsement>;
   deleteEndorsement(id: string): Promise<void>;
+  adminReviews(): Promise<Review[]>;
+  setReviewStatus(id: string, status: ReviewStatus): Promise<Review>;
+  deleteReview(id: string): Promise<void>;
   saveSettings(s: SiteSettings): Promise<SiteSettings>;
   upload(file: File): Promise<{ url: string }>;
 }

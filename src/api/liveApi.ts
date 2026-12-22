@@ -34,6 +34,8 @@ export const liveApi: Api = {
   getPost: (slug) => get(`/posts/${slug}`),
   getEndorsements: () => get("/endorsements"),
   getSite: () => get("/site"),
+  getReviews: (bookId) => get(`/books/${bookId}/reviews`),
+  createReview: ({ book_id, ...r }) => send("POST", `/books/${book_id}/reviews`, r),
   createEnquiry: (i) => send("POST", "/enquiries", i),
   createCheckout: (i) => send("POST", "/checkout", i),
   getOrderBySession: (id) => get(`/orders/by-session/${encodeURIComponent(id)}`),
@@ -64,6 +66,9 @@ export const liveApi: Api = {
   adminEndorsements: () => get("/endorsements?include=all"),
   saveEndorsement: (e) => save<typeof e, Endorsement>("/endorsements", e),
   deleteEndorsement: (id) => send("DELETE", `/endorsements/${id}`),
+  adminReviews: () => get("/reviews"),
+  setReviewStatus: (id, status) => send("PATCH", `/reviews/${id}`, { status }),
+  deleteReview: (id) => send("DELETE", `/reviews/${id}`),
   saveSettings: (s) => send("PUT", "/settings", s),
   upload: (file) => { const f = new FormData(); f.append("file", file); return send("POST", "/uploads", f); },
 };

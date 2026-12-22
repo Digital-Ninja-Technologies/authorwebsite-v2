@@ -19,6 +19,8 @@ The frontend only talks to the API through `src/api/liveApi.ts`. Set `VITE_API_M
 | GET | `/posts` | `Post[]` (published only; never drafts/unpublished) |
 | GET | `/posts/:slug` | `Post` |
 | GET | `/endorsements` | `Endorsement[]` (published) |
+| GET | `/books/:id/reviews` | `Review[]` (**approved** only, newest first) |
+| POST | `/books/:id/reviews` | body `{ reviewer_name, rating(1-5), title?, comment }` → `201`. Save as `status:"pending"`; rate-limit / spam-check server side. |
 | GET | `/site` | `SiteSettings` (bio, photo, links, consulting label + options, theme) |
 | POST | `/enquiries` | body `EnquiryInput` → `201`. Server emails the enquiry destination address. |
 | POST | `/checkout` | body `{ items:[{book_id,format,qty}], buyer_name, buyer_email, shipping_address? }` → `{ checkout_url }` (Stripe Checkout URL). Success/cancel URLs: `<site>/#/checkout/success?session_id={CHECKOUT_SESSION_ID}` and `<site>/#/checkout/cancelled`. |
@@ -39,6 +41,8 @@ The frontend only talks to the API through `src/api/liveApi.ts`. Set `VITE_API_M
 | PATCH | `/posts/:id/status` | `{ status: "draft"\|"published"\|"unpublished" }`; set `published_at` on first publish |
 | GET / POST / DELETE | `/categories`, `/categories/:name` | Blog categories (admin). `GET` → `string[]`; `POST {name}` → updated `string[]` (409 if it exists); `DELETE` → updated `string[]` (409 if posts still use it). Post `category` must be one of these. |
 | POST / PUT / DELETE | `/endorsements`, `/endorsements/:id` | |
+| GET | `/reviews` | all reviews, any status (admin) |
+| PATCH / DELETE | `/reviews/:id` | `{ status: "approved"\|"pending" }` / remove |
 | PUT | `/settings` | full `SiteSettings` |
 | POST | `/uploads` | `multipart/form-data` field `file` → `{ url }` (covers, e-book PDFs, post images, photo) |
 
@@ -53,6 +57,7 @@ Order       id, buyer_name, buyer_email, items[{book_id,title?,format,qty,unit_p
 Enquiry     id, name, email, organisation, role, topic, message, status(new|handled), created_at
 Episode     id, title, description, youtube_url (video episodes only, "" for audio), audio_url? (audio episodes only: Spotify episode link, embedded, or a direct .mp3), duration?, type(audio|video), book_id?, chapter?, published_at
 Post        id, slug, title, subtitle?, summary, category, author?, featured?, views? (optional, for "Most popular"), body(HTML), cover_url?, status(draft|published|unpublished), seo_title?, seo_description?, published_at?, updated_at
+Review id, book_id, reviewer_name, rating(1-5), title?, comment, created_at, status(pending|approved)
 Endorsement id, reviewer_name, reviewer_title, organisation, quote, book_id?, status(draft|published)
 ```
 Post `body` and Book `sample_chapter_html` are HTML limited to: `p h2 h3 h4 ul ol li a strong em blockquote br img figure figcaption`. The frontend sanitises on save and on render; please also sanitise server-side.

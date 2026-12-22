@@ -1,4 +1,4 @@
-import type { Book, Endorsement, Enquiry, Episode, Order, Post, SiteSettings } from "./types";
+import type { Book, Endorsement, Enquiry, Episode, Order, Post, Review, SiteSettings } from "./types";
 
 export const seedSite: SiteSettings = {
   author_name: "Wale Omolere",
@@ -110,6 +110,12 @@ export const seedEndorsements: Endorsement[] = [
     quote: "Clear, practical and immediately useful for our procurement and risk teams.",
     status: "draft", // sample only: hidden publicly until the author publishes real endorsements
   },
+];
+
+export const seedReviews: Review[] = [
+  { id: "r1", book_id: "b1", reviewer_name: "Chidi N.", rating: 5, title: "Finally, a plain-English guide", comment: "Clear and practical. I shared the chapter on vendor tiering with my whole procurement team.", created_at: "2026-11-20", status: "approved" },
+  { id: "r2", book_id: "b1", reviewer_name: "Amara O.", rating: 4, title: "Great starting point", comment: "Well structured, with good examples. I would have liked a few more templates.", created_at: "2026-11-27", status: "approved" },
+  { id: "r3", book_id: "b1", reviewer_name: "Tobi A.", rating: 5, comment: "Just finished it. Sharp and to the point.", created_at: "2026-12-10", status: "pending" },
 ];
 
 export const seedOrders: Order[] = [

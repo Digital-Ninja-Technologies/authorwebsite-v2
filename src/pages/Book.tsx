@@ -7,6 +7,7 @@ import { money, useAsync } from "../lib";
 import { Arrow, Cover, Endorsements, Loading } from "../site/ui";
 import { track } from "../analytics";
 import { Split } from "../site/Split";
+import { Reviews } from "../site/Reviews";
 
 export default function Book() {
   const { slug = "" } = useParams();
@@ -67,6 +68,7 @@ export default function Book() {
         </div>
       </section>
       <Endorsements items={endorsements ?? []} bookId={book.id} />
+      <Reviews bookId={book.id} />
       {more.length > 0 && (
         <section className="v-sec v-sec--tight"><div className="v-wrap">
           <div className="v-head2"><div><Split as="h2" className="v-h2" style={{ fontSize: "clamp(1.8rem,3.4vw,2.8rem)" }} text="More on the subject" /></div><Link to="/books" className="v-link">All books <Arrow /></Link></div>

@@ -1,5 +1,5 @@
-import type { Api, Transaction, Book, Endorsement, Episode, Order, Post, PublishStatus, SiteSettings } from "./types";
-import { seedBooks, seedEndorsements, seedEnquiries, seedEpisodes, seedOrders, seedPosts, seedSite } from "./mockData";
+import type { Api, Review, Transaction, Book, Endorsement, Episode, Order, Post, PublishStatus, SiteSettings } from "./types";
+import { seedBooks, seedEndorsements, seedEnquiries, seedEpisodes, seedOrders, seedPosts, seedReviews, seedSite } from "./mockData";
 
 // Mock layer: persists to localStorage so dashboard edits show on the public site.
 // Stable key: site updates must never wipe what the admin has added. SEED_VERSION only
@@ -9,12 +9,12 @@ const SEED_VERSION = 10;
 const OLD_KEYS = ["author-mock-db-v9", "author-mock-db-v8", "author-mock-db-v7", "author-mock-db-v6", "author-mock-db-v5"];
 interface DB {
   books: Book[]; episodes: Episode[]; posts: Post[]; endorsements: Endorsement[];
-  orders: Order[]; enquiries: typeof seedEnquiries; site: SiteSettings; categories: string[]; _v?: number;
+  orders: Order[]; reviews: Review[]; enquiries: typeof seedEnquiries; site: SiteSettings; categories: string[]; _v?: number;
 }
 const DEFAULT_CATS = ["TPRM", "Regulation", "Cybersecurity", "GRC", "Resilience"];
 const catsFrom = (posts: Post[], extra: string[] = []) => [...new Set([...DEFAULT_CATS, ...extra, ...posts.map((p) => p.category).filter(Boolean) as string[]])];
 const fresh = (): DB =>
-  structuredClone({ books: seedBooks, episodes: seedEpisodes, posts: seedPosts, endorsements: seedEndorsements, orders: seedOrders, enquiries: seedEnquiries, site: seedSite, categories: catsFrom(seedPosts), _v: SEED_VERSION });
+  structuredClone({ books: seedBooks, episodes: seedEpisodes, posts: seedPosts, endorsements: seedEndorsements, orders: seedOrders, reviews: seedReviews, enquiries: seedEnquiries, site: seedSite, categories: catsFrom(seedPosts), _v: SEED_VERSION });
 function mergeSeed<T extends { id: string }>(stored: T[] | undefined, seed: T[]): T[] {
   const ids = new Set(seed.map((x) => x.id));
   return [...structuredClone(seed), ...(stored ?? []).filter((x) => !ids.has(x.id))];
@@ -25,12 +25,13 @@ function load(): DB {
     if (raw) {
       const d = JSON.parse(raw) as DB;
       d.categories ??= catsFrom(d.posts ?? []);
+      d.reviews ??= structuredClone(seedReviews);
       if (d._v === SEED_VERSION) return d;
       const f = fresh();
       return {
         ...f,
         books: mergeSeed(d.books, f.books), episodes: mergeSeed(d.episodes, f.episodes), posts: mergeSeed(d.posts, f.posts),
-        endorsements: mergeSeed(d.endorsements, f.endorsements), orders: d.orders ?? f.orders, enquiries: d.enquiries ?? f.enquiries,
+        endorsements: mergeSeed(d.endorsements, f.endorsements), orders: d.orders ?? f.orders, reviews: d.reviews ?? f.reviews, enquiries: d.enquiries ?? f.enquiries,
         site: { ...f.site, ...(d.site ?? {}) }, categories: catsFrom([...f.posts, ...(d.posts ?? [])], d.categories),
       };
     }
@@ -70,6 +71,13 @@ export const mockApi: Api = {
   },
   getEndorsements: () => wait(db.endorsements.filter((e) => e.status === "published")),
   getSite: () => wait(db.site),
+  getReviews: (bookId) => wait(db.reviews.filter((r) => r.book_id === bookId && r.status === "approved").sort((a, b) => b.created_at.localeCompare(a.created_at))),
+  async createReview(i) {
+    const rating = Math.round(Number(i.rating));
+    if (!i.reviewer_name?.trim() || !i.comment?.trim() || !(rating >= 1 && rating <= 5)) return fail("Please add your name, a rating and a comment.");
+    db.reviews.unshift({ id: uid("r"), book_id: i.book_id, reviewer_name: i.reviewer_name.trim().slice(0, 80), rating, title: i.title?.trim().slice(0, 100) || undefined, comment: i.comment.trim().slice(0, 2000), created_at: today(), status: "pending" });
+    persist(); return wait(undefined as void);
+  },
   async createEnquiry(input) {
     db.enquiries.unshift({ ...input, id: uid("q"), status: "new", created_at: today() });
     persist();
@@ -182,6 +190,12 @@ export const mockApi: Api = {
     persist(); return wait(saved);
   },
   async deleteEndorsement(id) { db.endorsements = db.endorsements.filter((e) => e.id !== id); persist(); },
+  async adminReviews() { return needAuth() ?? wait([...db.reviews].sort((a, b) => b.created_at.localeCompare(a.created_at))); },
+  async setReviewStatus(id, status) {
+    const r = db.reviews.find((x) => x.id === id); if (!r) return fail("Review not found");
+    r.status = status; persist(); return wait(r);
+  },
+  async deleteReview(id) { db.reviews = db.reviews.filter((r) => r.id !== id); persist(); },
   async saveSettings(s) { db.site = s; persist(); return wait(s); },
   async upload(file) {
     // Mock: inline the file as a data URL.

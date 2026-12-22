@@ -25,6 +25,7 @@ import Enquiries from "./admin/Enquiries";
 import AdminPodcast from "./admin/Podcast";
 import Posts, { PostEditor } from "./admin/Posts";
 import AdminEndorsements from "./admin/Endorsements";
+import AdminReviews from "./admin/Reviews";
 import Settings from "./admin/Settings";
 
 initAnalytics();
@@ -63,6 +64,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="podcast" element={<AdminPodcast />} />
           <Route path="posts" element={<Posts />} />
           <Route path="posts/:id" element={<PostEditor />} />
+          <Route path="reviews" element={<AdminReviews />} />
           <Route path="endorsements" element={<AdminEndorsements />} />
           <Route path="settings" element={<Settings />} />
         </Route>
