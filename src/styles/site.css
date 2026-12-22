@@ -484,3 +484,4 @@ html[data-loading] .v2 .v-hero__copy > .v-lead, html[data-loading] .v2 .v-hero__
 /* more air between the top nav and the hero */
 .v-hero { padding-top: clamp(4.5rem, 8.5vw, 8rem); }
 .v2:has(.v-nb) main { padding-top: 4.5rem; }
+.v-page { padding-top: clamp(4.5rem, 8.5vw, 8rem); }
