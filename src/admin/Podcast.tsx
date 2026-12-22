@@ -2,12 +2,13 @@ import { useState, type FormEvent } from "react";
 import { api, type Episode } from "../api";
 import { Confirm, ErrorBox, Field, Loading } from "../components/ui";
 import { fmtDate, useAsync, youtubeId } from "../lib";
-import { Head } from "./shared";
+import { Head, usePaged, Pager } from "./shared";
 
 const blank = (): Partial<Episode> => ({ title: "", description: "", youtube_url: "", type: "audio", chapter: "", book_id: "", published_at: new Date().toISOString().slice(0, 10) });
 
 export default function AdminPodcast() {
   const { data, loading, error, setData } = useAsync(() => api.adminEpisodes());
+  const pg = usePaged(data ?? []);
   const { data: books } = useAsync(() => api.adminBooks());
   const [edit, setEdit] = useState<Partial<Episode> | null>(null); const [del, setDel] = useState<Episode | null>(null); const [err, setErr] = useState("");
   async function save(e: FormEvent) {
@@ -23,9 +24,9 @@ export default function AdminPodcast() {
     <>
       <Head title="Podcast episodes"><button className="btn" onClick={() => setEdit(blank())}>Add episode</button></Head>
       {loading && <Loading />}{error && <ErrorBox message={error} />}
-      {data && <div className="table-wrap"><table><thead><tr><th>Date</th><th>Title</th><th>Format</th><th></th></tr></thead>
-        <tbody>{data.map((ep) => <tr key={ep.id}><td>{fmtDate(ep.published_at)}</td><td>{ep.title}<div className="muted">{ep.chapter}</div></td><td>{ep.type}</td>
-          <td className="row"><button className="btn ghost small" onClick={() => setEdit(ep)}>Edit</button><button className="btn danger small" onClick={() => setDel(ep)}>Delete</button></td></tr>)}</tbody></table></div>}
+      {data && <><div className="table-wrap"><table><thead><tr><th>Date</th><th>Title</th><th>Format</th><th></th></tr></thead>
+        <tbody>{pg.items.map((ep) => <tr key={ep.id}><td>{fmtDate(ep.published_at)}</td><td>{ep.title}<div className="muted">{ep.chapter}</div></td><td>{ep.type}</td>
+          <td className="row"><button className="btn ghost small" onClick={() => setEdit(ep)}>Edit</button><button className="btn danger small" onClick={() => setDel(ep)}>Delete</button></td></tr>)}</tbody></table></div><Pager pg={pg} /></>}
       {edit && <div className="dialog-backdrop" role="dialog" aria-modal="true" aria-label="Episode"><form className="dialog" style={{ maxWidth: 560, maxHeight: "92vh", overflow: "auto" }} onSubmit={save}>
         <h3>{edit.id ? "Edit episode" : "Add episode"}</h3>{err && <ErrorBox message={err} />}
         <Field label="Title">{(p) => <input {...p} value={edit.title} onChange={(e) => setEdit({ ...edit, title: e.target.value })} />}</Field>

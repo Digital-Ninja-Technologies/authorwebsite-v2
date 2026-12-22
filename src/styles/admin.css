@@ -130,3 +130,16 @@
 .admin input[type="checkbox"], .admin input[type="radio"] { accent-color: var(--brass); }
 .admin .field input[type="checkbox"], .admin label input[type="checkbox"] { width: 1.05rem; height: 1.05rem; padding: 0; border-radius: 6px; vertical-align: -.2em; margin-right: .5rem; }
 @media (max-width: 960px) { .admin-head > .row { width: 100%; } .admin-head .row select, .admin-head .row .input { flex: 1; min-width: 0; } .admin .form-grid { grid-template-columns: 1fr; } }
+
+/* ---- pagination ---- */
+.admin-pager { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem 1.4rem; margin-top: 1rem; padding: .6rem .6rem .6rem 1.3rem; background: #fff; border: 1px solid var(--rule-soft); border-radius: 999px; }
+.admin-pager__info { margin: 0; font-size: .86rem; color: var(--muted); } .admin-pager__info b { color: var(--ink); font-weight: 500; }
+.admin-pager__nav { display: flex; align-items: center; gap: .3rem; }
+.admin-pager__btn { min-width: 38px; height: 38px; padding: 0 .7rem; border-radius: 999px; border: 0; background: transparent; font: 500 .88rem "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, transform .2s var(--a-ease); }
+.admin-pager__btn:hover:not(:disabled):not(.on) { background: var(--paper-3); }
+.admin-pager__btn.on { background: var(--ink); color: #F7F6F2; }
+.admin-pager__btn:disabled { opacity: .3; cursor: default; }
+.admin-pager__gap { padding: 0 .2rem; color: var(--muted); }
+.admin-pager__size { display: inline-flex; align-items: center; gap: .6rem; font-size: .82rem; color: var(--muted); }
+.admin-pager__size select { height: 38px; border: 0; border-radius: 999px; background-color: var(--paper-3); padding: 0 2.2rem 0 1rem; font: 500 .86rem "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); cursor: pointer; }
+@media (max-width: 720px) { .admin-pager { border-radius: 28px; padding: .9rem; justify-content: center; } .admin-pager__info { width: 100%; text-align: center; } .admin-pager__size { display: none; } }

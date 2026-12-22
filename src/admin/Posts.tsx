@@ -4,7 +4,7 @@ import { api, type Post, type PublishStatus } from "../api";
 import { Confirm, ErrorBox, Field, Loading } from "../components/ui";
 import type { FormEvent } from "react";
 import { fmtDate, sanitize, useAsync } from "../lib";
-import { Badge, Head, UploadButton } from "./shared";
+import { Badge, Head, UploadButton, usePaged, Pager } from "./shared";
 
 export function CategoryDialog({ cats, posts, onChange, onClose, onPick }: { cats: string[]; posts: Post[]; onChange: (c: string[]) => void; onClose: () => void; onPick?: (c: string) => void }) {
   const [name, setName] = useState(""); const [err, setErr] = useState("");
@@ -39,6 +39,7 @@ export default function Posts() {
   const [filter, setFilter] = useState(""); const [del, setDel] = useState<Post | null>(null);
   const { data: cats, setData: setCats } = useAsync(() => api.adminCategories()); const [catOpen, setCatOpen] = useState(false);
   const rows = (data ?? []).filter((p) => !filter || p.status === filter).sort((a, b) => b.updated_at.localeCompare(a.updated_at));
+  const pg = usePaged(rows, filter);
   const toggle = async (p: Post) => { const s = await api.setPostStatus(p.id, p.status === "published" ? "unpublished" : "published"); setData(data!.map((x) => (x.id === p.id ? s : x))); };
   return (
     <>
@@ -48,12 +49,12 @@ export default function Posts() {
         <Link className="btn" to="/admin/posts/new">Create post</Link>
       </Head>
       {loading && <Loading />}{error && <ErrorBox message={error} />}
-      {data && <div className="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Date</th><th></th></tr></thead>
-        <tbody>{rows.map((p) => <tr key={p.id}><td><strong>{p.title}</strong></td><td>{p.category}</td><td><Badge v={p.status} /></td><td>{fmtDate(p.published_at ?? p.updated_at)}</td>
+      {data && <><div className="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Date</th><th></th></tr></thead>
+        <tbody>{pg.items.map((p) => <tr key={p.id}><td><strong>{p.title}</strong></td><td>{p.category}</td><td><Badge v={p.status} /></td><td>{fmtDate(p.published_at ?? p.updated_at)}</td>
           <td className="row"><Link className="btn ghost small" to={`/admin/posts/${p.id}`}>Edit</Link>
             <button className="btn ghost small" onClick={() => toggle(p)}>{p.status === "published" ? "Unpublish" : "Publish"}</button>
             <button className="btn danger small" onClick={() => setDel(p)}>Delete</button></td></tr>)}
-          {!rows.length && <tr><td colSpan={5} className="muted">No posts.</td></tr>}</tbody></table></div>}
+          {!rows.length && <tr><td colSpan={5} className="muted">No posts.</td></tr>}</tbody></table></div><Pager pg={pg} /></>}
       {catOpen && <CategoryDialog cats={cats ?? []} posts={data ?? []} onChange={setCats} onClose={() => setCatOpen(false)} />}
       {del && <Confirm title="Delete post permanently?" body={`“${del.title}” will be removed and cannot be recovered. To take it offline but keep it, use Unpublish instead.`} onCancel={() => setDel(null)}
         onConfirm={async () => { await api.deletePost(del.id); setData(data!.filter((x) => x.id !== del.id)); setDel(null); }} />}

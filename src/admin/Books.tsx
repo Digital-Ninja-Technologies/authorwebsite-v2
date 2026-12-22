@@ -3,11 +3,12 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, type Book } from "../api";
 import { Cover, ErrorBox, Field, Loading, Confirm, Notice } from "../components/ui";
 import { FEATURED_LIMIT, money, sanitize, useAsync } from "../lib";
-import { Badge, Head, UploadButton } from "./shared";
+import { Badge, Head, UploadButton, usePaged, Pager } from "./shared";
 import { RichText } from "./Posts";
 
 export default function Books() {
   const { data, loading, error, setData } = useAsync(() => api.adminBooks());
+  const pg = usePaged(data ?? []);
   const [del, setDel] = useState<Book | null>(null);
   const toggle = async (b: Book) => { const s = await api.saveBook({ id: b.id, status: b.status === "published" ? "unpublished" : "published" }); setData(data!.map((x) => (x.id === b.id ? s : x))); };
   const [limit, setLimit] = useState(false);
@@ -20,9 +21,9 @@ export default function Books() {
     <>
       <Head title="Books"><span className="muted" style={{ alignSelf: "center" }}>{featuredCount}/{FEATURED_LIMIT} featured on home</span><Link className="btn" to="/admin/books/new">Add book</Link></Head>
       {loading && <Loading />}{error && <ErrorBox message={error} />}
-      {data && <div className="table-wrap"><table>
+      {data && <><div className="table-wrap"><table>
         <thead><tr><th>Cover</th><th>Title</th><th>E-copy</th><th>Hard copy</th><th>Status</th><th>Featured</th><th></th></tr></thead>
-        <tbody>{data.map((b) => (
+        <tbody>{pg.items.map((b) => (
           <tr key={b.id}>
             <td style={{ width: 70 }}><div style={{ width: 48 }}><Cover book={b} alt={false} /></div></td>
             <td><strong>{b.title}</strong><div className="muted">{b.series}</div></td>
@@ -35,7 +36,7 @@ export default function Books() {
               <button className="btn ghost small" onClick={() => toggle(b)}>{b.status === "published" ? "Unpublish" : "Publish"}</button>
               <button className="btn danger small" onClick={() => setDel(b)}>Delete</button>
             </td>
-          </tr>))}</tbody></table></div>}
+          </tr>))}</tbody></table></div><Pager pg={pg} /></>}
       {limit && <Notice title="Featured limit reached" body={`You have reached the limit of ${FEATURED_LIMIT} featured books. Turn one off before featuring another.`} onClose={() => setLimit(false)} />}
       {del && <Confirm title="Delete book?" body={`“${del.title}” will be removed permanently.`} onCancel={() => setDel(null)}
         onConfirm={async () => { await api.deleteBook(del.id); setData(data!.filter((b) => b.id !== del.id)); setDel(null); }} />}

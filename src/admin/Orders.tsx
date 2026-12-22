@@ -3,12 +3,13 @@ import { Link, useParams } from "react-router-dom";
 import { api, type FulfilmentStatus } from "../api";
 import { ErrorBox, Loading } from "../components/ui";
 import { fmtDate, money, useAsync } from "../lib";
-import { Badge, Head, downloadCsv } from "./shared";
+import { Badge, Head, downloadCsv, usePaged, Pager } from "./shared";
 
 export default function Orders() {
   const { data, loading, error } = useAsync(() => api.adminOrders());
   const [status, setStatus] = useState(""); const [fmt, setFmt] = useState("");
   const rows = (data ?? []).filter((o) => (!status || o.fulfilment_status === status) && (!fmt || o.items.some((i) => i.format === fmt)));
+  const pg = usePaged(rows, status + fmt);
   return (
     <>
       <Head title="Orders">
@@ -17,14 +18,14 @@ export default function Orders() {
         <button className="btn ghost small" onClick={() => downloadCsv("orders.csv", rows.map((o) => ({ id: o.id, date: o.created_at, buyer: o.buyer_name, email: o.buyer_email, total: o.total, currency: o.currency, status: o.status, fulfilment: o.fulfilment_status })))}>Export CSV</button>
       </Head>
       {loading && <Loading />}{error && <ErrorBox message={error} />}
-      {data && <div className="table-wrap"><table>
+      {data && <><div className="table-wrap"><table>
         <thead><tr><th>Date</th><th>Buyer</th><th>Items</th><th>Total</th><th>Payment</th><th>Fulfilment</th><th></th></tr></thead>
-        <tbody>{rows.map((o) => (
+        <tbody>{pg.items.map((o) => (
           <tr key={o.id}><td>{fmtDate(o.created_at)}</td><td>{o.buyer_name}<div className="muted">{o.buyer_email}</div></td>
             <td>{o.items.map((i) => `${i.title ?? i.book_id} (${i.format === "ebook" ? "e" : "hard"})`).join(", ")}</td>
             <td>{money(o.total, o.currency)}</td><td><Badge v={o.status} /></td><td><Badge v={o.fulfilment_status} /></td>
             <td><Link className="btn ghost small" to={`/admin/orders/${o.id}`}>Open</Link></td></tr>))}
-          {!rows.length && <tr><td colSpan={7} className="muted">No orders match.</td></tr>}</tbody></table></div>}
+          {!rows.length && <tr><td colSpan={7} className="muted">No orders match.</td></tr>}</tbody></table></div><Pager pg={pg} /></>}
     </>
   );
 }

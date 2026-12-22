@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { api, type Transaction } from "../api";
 import { ErrorBox, Loading } from "../components/ui";
 import { fmtDate, money, useAsync } from "../lib";
-import { Badge, Head, downloadCsv } from "./shared";
+import { Badge, Head, downloadCsv, usePaged, Pager } from "./shared";
 
 export default function Transactions() {
   const { data, loading, error } = useAsync(() => api.adminTransactions());
@@ -14,6 +14,7 @@ export default function Transactions() {
     (!status || t.status === status) && (!from || t.created_at >= from) && (!to || t.created_at <= to) &&
     (!q.trim() || (t.payment_ref + t.buyer_name + t.buyer_email + t.order_id + t.description).toLowerCase().includes(q.toLowerCase()))), [all, status, q, from, to]);
   const cur = all[0]?.currency ?? "USD";
+  const pg = usePaged(rows, status + q + from + to);
   const sum = (f: (t: Transaction) => boolean) => rows.filter(f).reduce((s, t) => s + t.amount, 0);
   const gross = sum((t) => t.status === "succeeded"); const refunded = sum((t) => t.status === "refunded");
   const count = (st: string) => rows.filter((t) => t.status === st).length;
@@ -58,11 +59,11 @@ export default function Transactions() {
 
           <div className="table-wrap"><table>
             <thead><tr><th>Date</th><th>Reference</th><th>Buyer</th><th>Description</th><th>Amount</th><th>Status</th><th></th></tr></thead>
-            <tbody>{rows.map((t) => (
+            <tbody>{pg.items.map((t) => (
               <tr key={t.id}><td>{fmtDate(t.created_at)}</td><td><code>{t.payment_ref}</code></td><td>{t.buyer_name}<div className="muted">{t.buyer_email}</div></td>
                 <td style={{ maxWidth: 280 }}>{t.description}</td><td><strong>{money(t.amount, t.currency)}</strong></td><td><Badge v={t.status} /></td>
                 <td><button className="btn ghost small" onClick={() => setOpen(t)}>View</button></td></tr>))}
-              {!rows.length && <tr><td colSpan={7} className="muted">No transactions match.</td></tr>}</tbody></table></div>
+              {!rows.length && <tr><td colSpan={7} className="muted">No transactions match.</td></tr>}</tbody></table></div><Pager pg={pg} />
         </>
       )}
       {open && (
