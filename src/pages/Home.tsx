@@ -102,7 +102,7 @@ export default function Home() {
             <div className="v-pod__copy">
               <p className="v-eye">The podcast</p>
               <Split as="h2" id="pod-h" className="v-h2" style={{ fontSize: "clamp(2.2rem, 4vw, 3.6rem)" }} text="The conversations behind the chapters." />
-              <p className="v-lead">Watch the full video conversations, or listen to short audio chapter reviews on the go.</p>
+              <p className="v-lead">Watch video conversations, or listen to short audio chapter reviews on the go.</p>
               <div className="v-eps">
                 {eps.map((e) => (
                   <Link key={e.id} to={`/podcast/${e.id}`}><span className="v-play"><PlayIcon /></span><b>{e.title}</b><small>{e.type === "audio" ? "Audio" : "Video"}{e.duration && ` · ${e.duration}`}</small></Link>
