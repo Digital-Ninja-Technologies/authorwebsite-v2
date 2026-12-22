@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
-import { api, type Post } from "../api";
+import { Link, useOutletContext, useParams, useSearchParams } from "react-router-dom";
+import { api, type Post, type SiteSettings } from "../api";
 import { ErrorBox } from "../components/ui";
 import { PostCard, PostMedia, categoryUrl, readTime } from "../site/blog";
 import { Seo } from "../components/Seo";
@@ -84,6 +84,7 @@ export default function Blog() {
 
 export function PostPage() {
   const { slug = "" } = useParams();
+  const { site } = useOutletContext<{ site: SiteSettings | null }>();
   const { data: p, loading, error } = useAsync(() => api.getPost(slug), [slug]);
   const { data: all } = useAsync(() => api.getPosts());
   if (loading) return <Loading />;
@@ -99,7 +100,10 @@ export function PostPage() {
         <nav className="v-crumbs" aria-label="Breadcrumb"><Link to="/blog">Blog</Link><span aria-hidden="true">/</span><Link to={categoryUrl(p.category)}>{p.category}</Link></nav>
         <Split as="h1" className="v-h1" text={p.title} />
         {p.subtitle && <p className="v-lead">{p.subtitle}</p>}
-        <p className="v-meta">{p.author && <>By <b style={{ color: "var(--v-ink)", fontWeight: 500 }}>{p.author}</b> · </>}{fmtDate(p.published_at)} · {readTime(p.body)} min read</p>
+        <div className="v-writer">
+          {site?.author_photo_url && <img src={site.author_photo_url} alt={p.author ?? site.author_name} width={52} height={52} />}
+          <p className="v-meta">{p.author && <b>{p.author}</b>}<span>{fmtDate(p.published_at)} · {readTime(p.body)} min read</span></p>
+        </div>
       </header>
       <div className="v-wrap"><div className="v-pimg"><PostMedia post={p} /></div></div>
       <div className="v-wrap v-pbody">

@@ -488,3 +488,6 @@ html[data-loading] .v2 .v-hero__copy > .v-lead, html[data-loading] .v2 .v-hero__
 .v-who__btn { align-self: flex-start; margin-top: .6rem; transition: background .3s, color .3s, border-color .3s, transform .3s var(--v-ease); }
 .v-who article:hover .v-who__btn { background: var(--v-signal); border-color: var(--v-signal); color: #fff; }
 @media (max-width: 720px) { .v-who__btn { align-self: stretch; justify-content: center; } }
+.v-writer { display: flex; align-items: center; gap: .9rem; margin-top: 1.4rem; } .v-writer img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid var(--v-surface); box-shadow: 0 0 0 1px var(--v-line); flex: none; }
+.v-writer .v-meta { display: grid; gap: .2rem; margin: 0; } .v-writer .v-meta b { color: var(--v-ink); font-weight: 500; font-size: 1rem; } .v-writer .v-meta span { font-size: .88rem; }
+.v-writer { justify-content: center; } .v-writer .v-meta { text-align: left; justify-items: start; }
