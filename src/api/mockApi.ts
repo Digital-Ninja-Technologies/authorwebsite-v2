@@ -5,7 +5,7 @@ import { seedBooks, seedEndorsements, seedEnquiries, seedEpisodes, seedOrders, s
 // Stable key: site updates must never wipe what the admin has added. SEED_VERSION only
 // refreshes the bundled sample records (matched by id); records the admin created are kept.
 const KEY = "author-mock-db";
-const SEED_VERSION = 10;
+const SEED_VERSION = 11;
 const OLD_KEYS = ["author-mock-db-v9", "author-mock-db-v8", "author-mock-db-v7", "author-mock-db-v6", "author-mock-db-v5"];
 interface DB {
   books: Book[]; episodes: Episode[]; posts: Post[]; endorsements: Endorsement[];
@@ -31,7 +31,7 @@ function load(): DB {
       return {
         ...f,
         books: mergeSeed(d.books, f.books), episodes: mergeSeed(d.episodes, f.episodes), posts: mergeSeed(d.posts, f.posts),
-        endorsements: mergeSeed(d.endorsements, f.endorsements), orders: d.orders ?? f.orders, reviews: d.reviews ?? f.reviews, enquiries: d.enquiries ?? f.enquiries,
+        endorsements: mergeSeed(d.endorsements, f.endorsements), orders: d.orders ?? f.orders, reviews: mergeSeed(d.reviews, f.reviews), enquiries: d.enquiries ?? f.enquiries,
         site: { ...f.site, ...(d.site ?? {}) }, categories: catsFrom([...f.posts, ...(d.posts ?? [])], d.categories),
       };
     }

@@ -115,7 +115,18 @@ export const seedEndorsements: Endorsement[] = [
 export const seedReviews: Review[] = [
   { id: "r1", book_id: "b1", reviewer_name: "Chidi N.", rating: 5, title: "Finally, a plain-English guide", comment: "Clear and practical. I shared the chapter on vendor tiering with my whole procurement team.", created_at: "2026-11-20", status: "approved" },
   { id: "r2", book_id: "b1", reviewer_name: "Amara O.", rating: 4, title: "Great starting point", comment: "Well structured, with good examples. I would have liked a few more templates.", created_at: "2026-11-27", status: "approved" },
+  { id: "r4", book_id: "b1", reviewer_name: "Dr. Emeka U.", rating: 5, title: "The lifecycle finally makes sense", comment: "I have sat through three vendor risk courses and this laid out the lifecycle better than all of them. The onboarding checklist alone was worth it.", created_at: "2026-12-03", status: "approved" },
+  { id: "r5", book_id: "b1", reviewer_name: "Hannah K.", rating: 4, title: "Practical and well paced", comment: "Short chapters, no jargon for the sake of it. Perfect for someone moving into a TPRM role.", created_at: "2026-12-06", status: "approved" },
   { id: "r3", book_id: "b1", reviewer_name: "Tobi A.", rating: 5, comment: "Just finished it. Sharp and to the point.", created_at: "2026-12-10", status: "pending" },
+  { id: "r6", book_id: "b2", reviewer_name: "Folake S.", rating: 5, title: "Judgement calls, explained", comment: "The worked examples on evidence quality changed how our team reviews SOC 2 reports. Highly recommended.", created_at: "2026-11-18", status: "approved" },
+  { id: "r7", book_id: "b2", reviewer_name: "Michael D.", rating: 4, title: "Useful for assessors", comment: "Strong on what to ask and what a weak answer looks like. A few sections felt repetitive but the substance is excellent.", created_at: "2026-11-25", status: "approved" },
+  { id: "r8", book_id: "b2", reviewer_name: "Ifeoma R.", rating: 5, title: "Exactly what our audit team needed", comment: "We now use the evidence checklist in every vendor review. It cut our back-and-forth with suppliers noticeably.", created_at: "2026-12-02", status: "approved" },
+  { id: "r9", book_id: "b2", reviewer_name: "Samuel P.", rating: 5, comment: "Realistic and honest about trade-offs. Not a box-ticking book.", created_at: "2026-12-08", status: "approved" },
+  { id: "r10", book_id: "b2", reviewer_name: "Zainab L.", rating: 3, title: "Good, but dense in places", comment: "Great content, though I needed a second read of the fourth-party chapter. Worth the effort.", created_at: "2026-12-12", status: "pending" },
+  { id: "r11", book_id: "b3", reviewer_name: "Olumide F.", rating: 5, title: "A must for risk leaders", comment: "The concentration risk chapter is the clearest treatment I have read. Gave me the language to brief our board.", created_at: "2026-11-22", status: "approved" },
+  { id: "r12", book_id: "b3", reviewer_name: "Catherine W.", rating: 4, title: "Regulation made manageable", comment: "Helpful mapping of regulatory expectations to day-to-day controls. I would love a follow-up on cloud exit plans.", created_at: "2026-11-30", status: "approved" },
+  { id: "r13", book_id: "b3", reviewer_name: "Adaeze M.", rating: 5, title: "Scales from a startup to a bank", comment: "The resilience testing material is practical whatever your size. Bought copies for my whole team.", created_at: "2026-12-05", status: "approved" },
+  { id: "r14", book_id: "b3", reviewer_name: "James T.", rating: 4, comment: "Thoughtful and well researched, with real-world cases.", created_at: "2026-12-09", status: "approved" },
 ];
 
 export const seedOrders: Order[] = [
