@@ -107,7 +107,7 @@ export function SiteContext() {
             <div><h4>Elsewhere</h4><ul>{site?.social_links.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a></li>)}</ul></div>
           </div>
           <div className="v-foot__mark" aria-hidden="true">TPRM</div>
-          <div className="v-foot__base"><span>© {new Date().getFullYear()} {name}. All rights reserved.</span><span>Site by Digital Ninja Technologies</span></div>
+          <div className="v-foot__base"><span>© {new Date().getFullYear()} {name}. All rights reserved.</span><span>Site by Digital Ninja Technologies.</span></div>
         </div>
       </footer>
     </div>

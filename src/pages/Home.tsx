@@ -130,7 +130,7 @@ export default function Home() {
         <section className="v-sec" id="insights" aria-labelledby="ins-h">
           <div className="v-wrap">
             <div className="v-head2">
-              <div><p className="v-eye">The blog</p><Split as="h2" id="ins-h" className="v-h2" text="Short, sharp\nand practical." /></div>
+              <div><p className="v-eye">The Blog</p><Split as="h2" id="ins-h" className="v-h2" text="Short, sharp\nand practical." /></div>
               <Link to="/blog" className="v-link">All articles <Arrow /></Link>
             </div>
             <div className="v-posts">{posts.slice(0, 3).map((p) => <PostCard key={p.id} post={p} />)}</div>

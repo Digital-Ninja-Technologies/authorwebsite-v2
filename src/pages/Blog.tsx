@@ -29,7 +29,7 @@ export default function Blog() {
     <section className="v-wrap v-page">
       <Seo title="Blog" description="High-level posts on third-party risk for senior professionals." />
       <nav className="v-crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span>Blog</span></nav>
-      <Split as="h1" className="v-h1" text="The blog" />
+      <Split as="h1" className="v-h1" text="The Blog" />
       <p className="v-lead">Short, sharp and practical writing on third-party risk for senior professionals.</p>
 
       <div className="v-bbar">

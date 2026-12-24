@@ -40,7 +40,7 @@ export default function Consulting() {
       <div className="v-cn" style={{ marginTop: "1rem" }}>
         <div className="v-cn__l">
           <p className="v-tag"><i />{label}</p>
-          <Split as="h1" className="v-h1" style={{ fontSize: "clamp(3rem,7vw,6rem)" }} text="Let’s talk." />
+          <Split as="h1" className="v-h1" style={{ fontSize: "clamp(3rem,7vw,6rem)" }} text="Let’s Talk" />
           <p className="v-lead">Tell me a little about what you need. It takes about a minute, and I reply personally, usually within a few working days.</p>
           {site && site.consulting_topics.length > 0 && (
             <ul className="v-svc" aria-label="Areas of work">{site.consulting_topics.map((t) => <li key={t}><span>{t}</span></li>)}</ul>
