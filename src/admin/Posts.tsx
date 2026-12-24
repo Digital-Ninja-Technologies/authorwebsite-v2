@@ -5,6 +5,7 @@ import { Confirm, ErrorBox, Field, Loading } from "../components/ui";
 import type { FormEvent } from "react";
 import { fmtDate, sanitize, useAsync } from "../lib";
 import { Badge, Head, UploadButton, usePaged, Pager } from "./shared";
+import { WordEditor } from "./WordEditor";
 
 export function CategoryDialog({ cats, posts, onChange, onClose, onPick }: { cats: string[]; posts: Post[]; onChange: (c: string[]) => void; onClose: () => void; onPick?: (c: string) => void }) {
   const [name, setName] = useState(""); const [err, setErr] = useState("");
@@ -63,21 +64,7 @@ export default function Posts() {
 }
 
 export function RichText({ value, onChange, label = "Body" }: { value: string; onChange: (html: string) => void; label?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (ref.current) ref.current.innerHTML = sanitize(value); /* initial only */ }, []); // eslint-disable-line
-  const cmd = (c: string, v?: string) => { ref.current?.focus(); document.execCommand(c, false, v); onChange(ref.current!.innerHTML); };
-  const link = () => { const u = prompt("Link URL (https://…)"); if (u && /^https?:\/\//.test(u)) cmd("createLink", u); };
-  return (
-    <div className="field"><label id="body-l">{label}</label>
-      <div className="editor-toolbar" role="toolbar" aria-label="Formatting">
-        {[["Heading", () => cmd("formatBlock", "h2")], ["Subheading", () => cmd("formatBlock", "h3")], ["Paragraph", () => cmd("formatBlock", "p")], ["Bold", () => cmd("bold")], ["Italic", () => cmd("italic")],
-          ["Bullets", () => cmd("insertUnorderedList")], ["Numbered", () => cmd("insertOrderedList")], ["Quote", () => cmd("formatBlock", "blockquote")], ["Link", link]].map(([l, fn]) => (
-          <button type="button" key={l as string} className="btn ghost small" onClick={fn as () => void}>{l as string}</button>))}
-        <UploadButton label="Image" accept="image/*" onDone={(u) => cmd("insertImage", u)} />
-      </div>
-      <div ref={ref} className="editor prose" contentEditable role="textbox" aria-multiline aria-labelledby="body-l" suppressContentEditableWarning onInput={() => onChange(ref.current!.innerHTML)} />
-    </div>
-  );
+  return <WordEditor value={value} onChange={onChange} label={label} minHeight={360} />;
 }
 
 export function PostEditor() {
@@ -103,38 +90,56 @@ export function PostEditor() {
     } catch (x) { setErr((x as Error).message); } finally { setBusy(false); }
   }
   const live = p.status === "published";
+  const slug = p.slug || (p.title ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   return (
-    <div style={{ maxWidth: 820 }}>
-      <Head title={id === "new" ? "Create post" : "Edit post"}><Badge v={p.status ?? "draft"} /><Link to="/admin/posts" className="btn ghost small">← Posts</Link></Head>
+    <div className="wp">
+      <Head title={id === "new" ? "Add new post" : "Edit post"}><Badge v={p.status ?? "draft"} /><Link to="/admin/posts" className="btn ghost small">← All posts</Link></Head>
       {err && <ErrorBox message={err} />}{msg && <div className="alert ok" role="status">{msg}</div>}
-      <Field label="Title">{(x) => <input {...x} placeholder="Post title" value={p.title} onChange={(e) => set("title", e.target.value)} />}</Field>
-      <Field label="Subtitle">{(x) => <input {...x} placeholder="A short supporting line" value={p.subtitle ?? ""} onChange={(e) => set("subtitle", e.target.value)} />}</Field>
-      <div className="form-grid">
-        <div className="field">
-          <label htmlFor="post-cat">Category</label>
-          <div className="row" style={{ flexWrap: "nowrap" }}>
-            <select id="post-cat" value={p.category ?? ""} onChange={(e) => set("category", e.target.value)} style={{ flex: 1 }}>
-              <option value="">Select a category…</option>
-              {[...(cats ?? []), ...(p.category && !(cats ?? []).includes(p.category) ? [p.category] : [])].map((c) => <option key={c} value={c}>{c}</option>)}
-            </select>
-            <button type="button" className="btn ghost" onClick={() => setCatOpen(true)}>+ New</button>
-          </div>
+      <div className="wp__grid">
+        <div className="wp__main">
+          <input className="wp__title" aria-label="Title" placeholder="Add title" value={p.title} onChange={(e) => set("title", e.target.value)} />
+          <p className="wp__link"><b>Permalink:</b> /blog/<span>{slug || "post-title"}</span></p>
+          <input className="wp__sub" aria-label="Subtitle" placeholder="Add a subtitle (optional)" value={p.subtitle ?? ""} onChange={(e) => set("subtitle", e.target.value)} />
+          <WordEditor label="Content" value={p.body ?? ""} onChange={(h) => set("body", h)} />
         </div>
-        <Field label="Author">{(x) => <input {...x} placeholder="Author name" value={p.author ?? ""} onChange={(e) => set("author", e.target.value)} />}</Field>
+        <aside className="wp__side">
+          <section className="wp__box"><h3>Publish</h3>
+            <p className="wp__row"><span>Status</span><Badge v={p.status ?? "draft"} /></p>
+            {p.updated_at && <p className="wp__row"><span>Last saved</span><b>{fmtDate(p.updated_at)}</b></p>}
+            <div className="wp__actions">
+              <button className="btn ghost" disabled={busy} onClick={() => save(live ? "published" : p.status === "unpublished" ? "unpublished" : "draft")}>{live ? "Update" : "Save draft"}</button>
+              {live ? <button className="btn secondary" disabled={busy} onClick={() => save("unpublished")}>Unpublish</button> : <button className="btn" disabled={busy} onClick={() => save("published")}>Publish</button>}
+            </div>
+            {live && slug && <a className="wp__view" href={`#/blog/${slug}`} target="_blank" rel="noopener noreferrer">View post ↗</a>}
+          </section>
+          <section className="wp__box"><h3>Category</h3>
+            <div className="row" style={{ flexWrap: "nowrap" }}>
+              <select id="post-cat" className="input" aria-label="Category" value={p.category ?? ""} onChange={(e) => set("category", e.target.value)} style={{ flex: 1 }}>
+                <option value="">Select a category…</option>
+                {[...(cats ?? []), ...(p.category && !(cats ?? []).includes(p.category) ? [p.category] : [])].map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+              <button type="button" className="btn ghost" onClick={() => setCatOpen(true)}>+ New</button>
+            </div>
+            <label className="row" style={{ marginTop: "1rem" }}><input type="checkbox" checked={!!p.featured} onChange={(e) => set("featured", e.target.checked)} /> Feature on the blog home</label>
+          </section>
+          <section className="wp__box"><h3>Featured image</h3>
+            {p.cover_url ? <img className="wp__cover" src={p.cover_url} alt="Featured" /> : <p className="muted">No image set. A branded graphic is used instead.</p>}
+            <div className="row"><UploadButton label={p.cover_url ? "Replace image" : "Set featured image"} accept="image/*" onDone={(u) => set("cover_url", u)} />{p.cover_url && <button type="button" className="btn ghost small" onClick={() => set("cover_url", "")}>Remove</button>}</div>
+          </section>
+          <section className="wp__box"><h3>Excerpt</h3>
+            <Field label="Summary" hint="Shown in the post list and used for sharing.">{(x) => <textarea {...x} placeholder="One or two sentences summarising the post" style={{ minHeight: 90 }} value={p.summary} onChange={(e) => set("summary", e.target.value)} />}</Field>
+          </section>
+          <section className="wp__box"><h3>Author</h3>
+            <Field label="Author name">{(x) => <input {...x} placeholder="Author name" value={p.author ?? ""} onChange={(e) => set("author", e.target.value)} />}</Field>
+          </section>
+          <section className="wp__box"><h3>SEO &amp; URL</h3>
+            <Field label="URL slug" hint="Leave blank to generate from the title.">{(x) => <input {...x} placeholder="my-post-title" value={p.slug ?? ""} onChange={(e) => set("slug", e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} />}</Field>
+            <Field label="SEO title">{(x) => <input {...x} placeholder="Title shown in search results" value={p.seo_title ?? ""} onChange={(e) => set("seo_title", e.target.value)} />}</Field>
+            <Field label="SEO description">{(x) => <textarea {...x} placeholder="Description shown in search results" style={{ minHeight: 70 }} value={p.seo_description ?? ""} onChange={(e) => set("seo_description", e.target.value)} />}</Field>
+          </section>
+        </aside>
       </div>
       {catOpen && <CategoryDialog cats={cats ?? []} posts={allPosts ?? []} onChange={setCats} onClose={() => setCatOpen(false)} onPick={(c) => set("category", c)} />}
-      <label className="row" style={{ marginBottom: "1rem" }}><input type="checkbox" checked={!!p.featured} onChange={(e) => set("featured", e.target.checked)} /> Feature on the blog home</label>
-      <Field label="Summary" hint="Shown in the post list and used for sharing.">{(x) => <textarea {...x} placeholder="One or two sentences summarising the post" style={{ minHeight: 80 }} value={p.summary} onChange={(e) => set("summary", e.target.value)} />}</Field>
-      <RichText value={p.body ?? ""} onChange={(h) => set("body", h)} />
-      <div className="field"><label>Cover image</label><div className="row">{p.cover_url && <img src={p.cover_url} alt="Cover" style={{ height: 60, borderRadius: 4 }} />}<UploadButton label="Upload cover" accept="image/*" onDone={(u) => set("cover_url", u)} /></div></div>
-      <div className="card" style={{ marginBottom: "1.25rem" }}><h3>SEO</h3>
-        <Field label="URL slug" hint="Leave blank to generate from the title.">{(x) => <input {...x} placeholder="my-post-title" value={p.slug ?? ""} onChange={(e) => set("slug", e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} />}</Field>
-        <Field label="SEO title">{(x) => <input {...x} placeholder="Title shown in search results" value={p.seo_title ?? ""} onChange={(e) => set("seo_title", e.target.value)} />}</Field>
-        <Field label="SEO description">{(x) => <textarea {...x} placeholder="Description shown in search results" style={{ minHeight: 70 }} value={p.seo_description ?? ""} onChange={(e) => set("seo_description", e.target.value)} />}</Field></div>
-      <div className="row">
-        <button className="btn ghost" disabled={busy} onClick={() => save(live ? "published" : p.status === "unpublished" ? "unpublished" : "draft")}>{live ? "Update" : "Save as draft"}</button>
-        {live ? <button className="btn secondary" disabled={busy} onClick={() => save("unpublished")}>Unpublish</button> : <button className="btn" disabled={busy} onClick={() => save("published")}>Publish</button>}
-      </div>
     </div>
   );
 }

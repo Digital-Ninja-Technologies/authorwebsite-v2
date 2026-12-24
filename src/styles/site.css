@@ -491,3 +491,11 @@ html[data-loading] .v2 .v-hero__copy > .v-lead, html[data-loading] .v2 .v-hero__
 .v-writer { display: flex; align-items: center; gap: .9rem; margin-top: 1.4rem; } .v-writer img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid var(--v-surface); box-shadow: 0 0 0 1px var(--v-line); flex: none; }
 .v-writer .v-meta { display: grid; gap: .2rem; margin: 0; } .v-writer .v-meta b { color: var(--v-ink); font-weight: 500; font-size: 1rem; } .v-writer .v-meta span { font-size: .88rem; }
 .v-writer { justify-content: center; } .v-writer .v-meta { text-align: left; justify-items: start; }
+
+/* post content from the Word-style editor */
+.v-prose h4 { font-size: 1.2rem; letter-spacing: -.02em; margin-top: 1.8em; color: var(--v-ink); }
+.v-prose u { text-underline-offset: 3px; } .v-prose mark { background: #FFF3A3; padding: 0 .15em; border-radius: 3px; }
+.v-prose hr { border: 0; border-top: 1px solid var(--v-line); margin-block: 2.4rem; }
+.v-prose table { width: 100%; border-collapse: collapse; font-size: .96em; display: block; overflow-x: auto; } .v-prose td, .v-prose th { border: 1px solid var(--v-line); padding: .7rem .9rem; text-align: left; vertical-align: top; } .v-prose th { background: var(--v-sand); font-weight: 500; color: var(--v-ink); }
+.v-prose img { height: auto; } .v-prose pre, .v-prose code { font-family: ui-monospace, Menlo, monospace; font-size: .9em; } .v-prose pre { background: var(--v-sand); padding: 1rem 1.2rem; border-radius: 14px; overflow-x: auto; }
+.v-prose > p:first-child::first-letter { all: unset; }

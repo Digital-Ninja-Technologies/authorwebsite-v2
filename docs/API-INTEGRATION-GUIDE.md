@@ -64,3 +64,6 @@ Post `body` and Book `sample_chapter_html` are HTML limited to: `p h2 h3 h4 ul o
 
 ## Payments (PRD §8.4)
 The frontend never handles card data. `POST /checkout` creates the Stripe Checkout session and returns its URL. **Create the order and trigger e-book delivery from a verified Stripe webhook** (`checkout.session.completed`), idempotently — never from the browser redirect. The success screen only reads the order via `GET /orders/by-session/:id`; it may briefly return 404 until the webhook lands, and the UI shows a "confirming" message in that case.
+
+## Rich-text bodies (blog posts, sample chapters)
+The dashboard editor is Word-style and stores **HTML**. Besides the basic tags it can contain `u, s, mark, span, sub, sup, hr, table/thead/tbody/tr/td/th, pre, code`, plus a small set of inline `style` properties (`text-align, color, background-color, font-size, font-family, font-weight, font-style, text-decoration, margin-left`). The front end sanitises on save and again on display. **The server must sanitise too** (allow-list the same tags and style properties; strip scripts, event handlers and `javascript:` URLs) before storing or returning it.
