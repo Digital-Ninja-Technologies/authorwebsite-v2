@@ -29,17 +29,17 @@ export default function AdminPodcast() {
           <td className="row"><button className="btn ghost small" onClick={() => setEdit(ep)}>Edit</button><button className="btn danger small" onClick={() => setDel(ep)}>Delete</button></td></tr>)}</tbody></table></div><Pager pg={pg} /></>}
       {edit && <div className="dialog-backdrop" role="dialog" aria-modal="true" aria-label="Episode"><form className="dialog" style={{ maxWidth: 560, maxHeight: "92vh", overflow: "auto" }} onSubmit={save}>
         <h3>{edit.id ? "Edit episode" : "Add episode"}</h3>{err && <ErrorBox message={err} />}
-        <Field label="Title">{(p) => <input {...p} value={edit.title} onChange={(e) => setEdit({ ...edit, title: e.target.value })} />}</Field>
+        <Field label="Title">{(p) => <input {...p} placeholder="Episode title" value={edit.title} onChange={(e) => setEdit({ ...edit, title: e.target.value })} />}</Field>
         <Field label="Type">{(p) => <select {...p} value={edit.type} onChange={(e) => setEdit({ ...edit, type: e.target.value as Episode["type"] })}><option value="audio">Audio podcast</option><option value="video">Video podcast</option></select>}</Field>
         {edit.type === "audio"
           ? <Field label="Audio link" hint="Spotify episode link (embedded on the site) or a direct .mp3 file.">{(p) => <input {...p} placeholder="https://open.spotify.com/episode/..." value={edit.audio_url ?? ""} onChange={(e) => setEdit({ ...edit, audio_url: e.target.value })} />}</Field>
-          : <Field label="YouTube link" hint="Paste the video URL.">{(p) => <input {...p} value={edit.youtube_url} onChange={(e) => setEdit({ ...edit, youtube_url: e.target.value })} />}</Field>}
-        <Field label="Duration" hint='e.g. "14 min"'>{(p) => <input {...p} value={edit.duration ?? ""} onChange={(e) => setEdit({ ...edit, duration: e.target.value })} />}</Field>
-        <Field label="Description">{(p) => <textarea {...p} value={edit.description} onChange={(e) => setEdit({ ...edit, description: e.target.value })} />}</Field>
+          : <Field label="YouTube link" hint="Paste the video URL.">{(p) => <input {...p} placeholder="https://www.youtube.com/watch?v=…" value={edit.youtube_url} onChange={(e) => setEdit({ ...edit, youtube_url: e.target.value })} />}</Field>}
+        <Field label="Duration" hint='e.g. "14 min"'>{(p) => <input {...p} placeholder="e.g. 14 min" value={edit.duration ?? ""} onChange={(e) => setEdit({ ...edit, duration: e.target.value })} />}</Field>
+        <Field label="Description">{(p) => <textarea {...p} placeholder="What this episode covers" value={edit.description} onChange={(e) => setEdit({ ...edit, description: e.target.value })} />}</Field>
         <div className="form-grid">
           <Field label="Date">{(p) => <input {...p} type="date" value={edit.published_at} onChange={(e) => setEdit({ ...edit, published_at: e.target.value })} />}</Field>
           <Field label="Related book">{(p) => <select {...p} value={edit.book_id ?? ""} onChange={(e) => setEdit({ ...edit, book_id: e.target.value })}><option value="">None</option>{books?.map((b) => <option key={b.id} value={b.id}>{b.title}</option>)}</select>}</Field>
-          <Field label="Chapter">{(p) => <input {...p} value={edit.chapter} onChange={(e) => setEdit({ ...edit, chapter: e.target.value })} />}</Field>
+          <Field label="Chapter">{(p) => <input {...p} placeholder="e.g. Chapter 2" value={edit.chapter} onChange={(e) => setEdit({ ...edit, chapter: e.target.value })} />}</Field>
         </div>
         <div className="row"><button className="btn">Save</button><button type="button" className="btn ghost" onClick={() => setEdit(null)}>Cancel</button></div>
       </form></div>}

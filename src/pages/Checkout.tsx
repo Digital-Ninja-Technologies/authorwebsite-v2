@@ -56,20 +56,20 @@ export default function Checkout() {
           {fail && <ErrorBox message={fail} />}
           <h3 style={{ marginTop: 0 }}>Your details</h3>
           <div className="form-grid">
-            <Field label="Full name" error={errs.name}>{(p) => <input {...p} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />}</Field>
-            <Field label="Email" error={errs.email} hint="Your receipt and e-copy link are sent here.">{(p) => <input {...p} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />}</Field>
+            <Field label="Full name" error={errs.name}>{(p) => <input {...p} placeholder="Your full name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />}</Field>
+            <Field label="Email" error={errs.email} hint="Your receipt and e-copy link are sent here.">{(p) => <input {...p} placeholder="you@example.com" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />}</Field>
           </div>
           {hard && (
             <>
               <h3>Shipping address</h3>
-              <Field label="Recipient name" error={errs.a_name}>{(p) => <input {...p} value={addr.name} onChange={setA("name")} autoComplete="shipping name" />}</Field>
-              <Field label="Address line 1" error={errs.a_line1}>{(p) => <input {...p} value={addr.line1} onChange={setA("line1")} autoComplete="shipping address-line1" />}</Field>
-              <Field label="Address line 2 (optional)">{(p) => <input {...p} value={addr.line2} onChange={setA("line2")} autoComplete="shipping address-line2" />}</Field>
+              <Field label="Recipient name" error={errs.a_name}>{(p) => <input {...p} placeholder="Recipient's full name" value={addr.name} onChange={setA("name")} autoComplete="shipping name" />}</Field>
+              <Field label="Address line 1" error={errs.a_line1}>{(p) => <input {...p} placeholder="Street address" value={addr.line1} onChange={setA("line1")} autoComplete="shipping address-line1" />}</Field>
+              <Field label="Address line 2 (optional)">{(p) => <input {...p} placeholder="Apartment, suite or unit" value={addr.line2} onChange={setA("line2")} autoComplete="shipping address-line2" />}</Field>
               <div className="form-grid">
-                <Field label="City" error={errs.a_city}>{(p) => <input {...p} value={addr.city} onChange={setA("city")} autoComplete="shipping address-level2" />}</Field>
-                <Field label="Postcode" error={errs.a_postcode}>{(p) => <input {...p} value={addr.postcode} onChange={setA("postcode")} autoComplete="shipping postal-code" />}</Field>
-                <Field label="Country" error={errs.a_country}>{(p) => <input {...p} value={addr.country} onChange={setA("country")} autoComplete="shipping country-name" />}</Field>
-                <Field label="Phone (optional)">{(p) => <input {...p} type="tel" value={addr.phone} onChange={setA("phone")} autoComplete="shipping tel" />}</Field>
+                <Field label="City" error={errs.a_city}>{(p) => <input {...p} placeholder="City" value={addr.city} onChange={setA("city")} autoComplete="shipping address-level2" />}</Field>
+                <Field label="Postcode" error={errs.a_postcode}>{(p) => <input {...p} placeholder="Postcode" value={addr.postcode} onChange={setA("postcode")} autoComplete="shipping postal-code" />}</Field>
+                <Field label="Country" error={errs.a_country}>{(p) => <input {...p} placeholder="Country" value={addr.country} onChange={setA("country")} autoComplete="shipping country-name" />}</Field>
+                <Field label="Phone (optional)">{(p) => <input {...p} placeholder="+234 800 000 0000" type="tel" value={addr.phone} onChange={setA("phone")} autoComplete="shipping tel" />}</Field>
               </div>
             </>
           )}

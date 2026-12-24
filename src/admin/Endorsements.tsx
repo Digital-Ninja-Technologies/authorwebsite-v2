@@ -28,10 +28,10 @@ export default function AdminEndorsements() {
           {!data.length && <tr><td colSpan={4} className="muted">None yet. The public section stays hidden until one is published.</td></tr>}</tbody></table></div><Pager pg={pg} /></>}
       {edit && <div className="dialog-backdrop" role="dialog" aria-modal="true" aria-label="Endorsement"><form className="dialog" style={{ maxWidth: 520 }} onSubmit={save}>
         <h3>{edit.id ? "Edit endorsement" : "Add endorsement"}</h3>{err && <ErrorBox message={err} />}
-        <Field label="Quote">{(p) => <textarea {...p} value={edit.quote} onChange={(e) => setEdit({ ...edit, quote: e.target.value })} />}</Field>
-        <Field label="Reviewer name">{(p) => <input {...p} value={edit.reviewer_name} onChange={(e) => setEdit({ ...edit, reviewer_name: e.target.value })} />}</Field>
-        <div className="form-grid"><Field label="Title">{(p) => <input {...p} value={edit.reviewer_title} onChange={(e) => setEdit({ ...edit, reviewer_title: e.target.value })} />}</Field>
-          <Field label="Organisation">{(p) => <input {...p} value={edit.organisation} onChange={(e) => setEdit({ ...edit, organisation: e.target.value })} />}</Field></div>
+        <Field label="Quote">{(p) => <textarea {...p} placeholder="What the reviewer said about the book" value={edit.quote} onChange={(e) => setEdit({ ...edit, quote: e.target.value })} />}</Field>
+        <Field label="Reviewer name">{(p) => <input {...p} placeholder="Full name" value={edit.reviewer_name} onChange={(e) => setEdit({ ...edit, reviewer_name: e.target.value })} />}</Field>
+        <div className="form-grid"><Field label="Title">{(p) => <input {...p} placeholder="e.g. Chief Risk Officer" value={edit.reviewer_title} onChange={(e) => setEdit({ ...edit, reviewer_title: e.target.value })} />}</Field>
+          <Field label="Organisation">{(p) => <input {...p} placeholder="Company or institution" value={edit.organisation} onChange={(e) => setEdit({ ...edit, organisation: e.target.value })} />}</Field></div>
         <Field label="Book (optional)">{(p) => <select {...p} value={edit.book_id ?? ""} onChange={(e) => setEdit({ ...edit, book_id: e.target.value })}><option value="">All books</option>{books?.map((b) => <option key={b.id} value={b.id}>{b.title}</option>)}</select>}</Field>
         <label className="row" style={{ marginBottom: "1rem" }}><input type="checkbox" checked={edit.status === "published"} onChange={(e) => setEdit({ ...edit, status: e.target.checked ? "published" : "draft" })} /> Published</label>
         <div className="row"><button className="btn">Save</button><button type="button" className="btn ghost" onClick={() => setEdit(null)}>Cancel</button></div>

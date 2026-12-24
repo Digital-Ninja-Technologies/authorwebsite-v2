@@ -31,9 +31,9 @@ export default function Login() {
         <h1>Welcome back</h1>
         <p className="muted">Sign in to manage books, orders, the podcast and the blog.</p>
         {err && <ErrorBox message={err} />}
-        <Field label="Email">{(p) => <input {...p} type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />}</Field>
+        <Field label="Email">{(p) => <input {...p} placeholder="you@example.com" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />}</Field>
         <Field label="Password" hint={import.meta.env.VITE_API_MODE !== "live" ? "Mock mode: any email and a password of 4+ characters." : undefined}>
-          {(p) => <input {...p} type="password" required autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />}
+          {(p) => <input {...p} type="password" placeholder="Your password" required autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />}
         </Field>
         <button className="btn" disabled={busy} style={{ width: "100%" }}>{busy ? "Signing in…" : "Sign in"}</button>
         <a href="#/" className="login__back">← Back to the website</a>

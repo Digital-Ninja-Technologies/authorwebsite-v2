@@ -70,21 +70,21 @@ export function BookForm() {
       <Head title={id === "new" ? "Add book" : "Edit book"} />
       {err && <ErrorBox message={err} />}
       <div className="form-grid">
-        <Field label="Title">{(p) => <input {...p} value={b.title} onChange={(e) => set("title", e.target.value)} />}</Field>
-        <Field label="Subtitle">{(p) => <input {...p} value={b.subtitle} onChange={(e) => set("subtitle", e.target.value)} />}</Field>
-        <Field label="Subject / label" hint="Small label shown on the book, e.g. “Third-Party Risk · Book 4”.">{(p) => <input {...p} value={b.series} onChange={(e) => set("series", e.target.value)} />}</Field>
-        <Field label="Currency">{(p) => <input {...p} value={b.currency} onChange={(e) => set("currency", e.target.value.toUpperCase())} maxLength={3} />}</Field>
-        <Field label="E-copy price">{(p) => <input {...p} type="number" min={0} step="0.01" value={b.ebook_price} onChange={(e) => set("ebook_price", +e.target.value)} />}</Field>
-        <Field label="Hard-copy price">{(p) => <input {...p} type="number" min={0} step="0.01" value={b.hardcopy_price} onChange={(e) => set("hardcopy_price", +e.target.value)} />}</Field>
+        <Field label="Title">{(p) => <input {...p} placeholder="Book title" value={b.title} onChange={(e) => set("title", e.target.value)} />}</Field>
+        <Field label="Subtitle">{(p) => <input {...p} placeholder="A short supporting line" value={b.subtitle} onChange={(e) => set("subtitle", e.target.value)} />}</Field>
+        <Field label="Subject / label" hint="Small label shown on the book, e.g. “Third-Party Risk · Book 4”.">{(p) => <input {...p} placeholder="e.g. Third-Party Risk · Book 4" value={b.series} onChange={(e) => set("series", e.target.value)} />}</Field>
+        <Field label="Currency">{(p) => <input {...p} placeholder="USD" value={b.currency} onChange={(e) => set("currency", e.target.value.toUpperCase())} maxLength={3} />}</Field>
+        <Field label="E-copy price">{(p) => <input {...p} placeholder="0.00" type="number" min={0} step="0.01" value={b.ebook_price} onChange={(e) => set("ebook_price", +e.target.value)} />}</Field>
+        <Field label="Hard-copy price">{(p) => <input {...p} placeholder="0.00" type="number" min={0} step="0.01" value={b.hardcopy_price} onChange={(e) => set("hardcopy_price", +e.target.value)} />}</Field>
       </div>
       <label className="row" style={{ marginBottom: "1rem" }}><input type="checkbox" checked={!!b.hardcopy_available} onChange={(e) => set("hardcopy_available", e.target.checked)} /> Hard copy available</label>
       <label className="row" style={{ marginBottom: "1rem" }}><input type="checkbox" checked={!!b.featured} onChange={(e) => set("featured", e.target.checked)} /> Feature on the home page (max {FEATURED_LIMIT})</label>
-      <Field label="Description">{(p) => <textarea {...p} value={b.description} onChange={(e) => set("description", e.target.value)} />}</Field>
-      <Field label="Contents" hint="One chapter per line.">{(p) => <textarea {...p} value={contentsText} onChange={(e) => { setF({ ...b }); setContents(e.target.value); }} />}</Field>
+      <Field label="Description">{(p) => <textarea {...p} placeholder="What the book covers" value={b.description} onChange={(e) => set("description", e.target.value)} />}</Field>
+      <Field label="Contents" hint="One chapter per line.">{(p) => <textarea {...p} placeholder="One chapter per line" value={contentsText} onChange={(e) => { setF({ ...b }); setContents(e.target.value); }} />}</Field>
       <div className="card" style={{ marginBottom: "1.25rem" }}>
         <h3>Free sample chapter</h3>
         <p className="muted" style={{ fontSize: ".9rem", marginBottom: "1rem" }}>Readers can read this on the book page before buying. Leave the body empty to hide the preview.</p>
-        <Field label="Chapter title">{(p) => <input {...p} value={b.sample_chapter_title ?? ""} onChange={(e) => set("sample_chapter_title", e.target.value)} />}</Field>
+        <Field label="Chapter title">{(p) => <input {...p} placeholder="e.g. Chapter 1: Why third parties are your risk" value={b.sample_chapter_title ?? ""} onChange={(e) => set("sample_chapter_title", e.target.value)} />}</Field>
         <RichText label="Chapter text" value={b.sample_chapter_html ?? ""} onChange={(h) => set("sample_chapter_html", h)} />
       </div>
       <div className="field"><label>Cover image</label>

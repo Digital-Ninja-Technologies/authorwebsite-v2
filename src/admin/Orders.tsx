@@ -48,7 +48,7 @@ export function OrderDetail() {
       {hard && o.shipping_address && <div className="card"><h3>Ship to</h3><p>{o.shipping_address.name}<br />{o.shipping_address.line1}{o.shipping_address.line2 && <>, {o.shipping_address.line2}</>}<br />{o.shipping_address.city} {o.shipping_address.postcode}<br />{o.shipping_address.country}</p>
         <div className="field"><label htmlFor="fs">Fulfilment status</label>
           <select id="fs" value={o.fulfilment_status} onChange={(e) => upd({ fulfilment_status: e.target.value as FulfilmentStatus })}><option value="to_ship">To ship</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option></select></div>
-        <div className="field"><label htmlFor="tn">Tracking note</label><input id="tn" value={note ?? o.tracking_note ?? ""} onChange={(e) => setNote(e.target.value)} /></div>
+        <div className="field"><label htmlFor="tn">Tracking note</label><input id="tn" placeholder="e.g. Dispatched with DHL, tracking no. 123456" value={note ?? o.tracking_note ?? ""} onChange={(e) => setNote(e.target.value)} /></div>
         <button className="btn small" onClick={() => upd({ tracking_note: note ?? o.tracking_note ?? "" })}>Save note</button></div>}
       {o.items.some((i) => i.format === "ebook") && <button className="btn ghost" onClick={async () => { await api.resendDownload(o.id); setMsg(`Download link re-sent to ${o.buyer_email}.`); }}>Resend download link</button>}
     </div>

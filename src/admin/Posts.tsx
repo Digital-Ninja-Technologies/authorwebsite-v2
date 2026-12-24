@@ -107,8 +107,8 @@ export function PostEditor() {
     <div style={{ maxWidth: 820 }}>
       <Head title={id === "new" ? "Create post" : "Edit post"}><Badge v={p.status ?? "draft"} /><Link to="/admin/posts" className="btn ghost small">← Posts</Link></Head>
       {err && <ErrorBox message={err} />}{msg && <div className="alert ok" role="status">{msg}</div>}
-      <Field label="Title">{(x) => <input {...x} value={p.title} onChange={(e) => set("title", e.target.value)} />}</Field>
-      <Field label="Subtitle">{(x) => <input {...x} value={p.subtitle ?? ""} onChange={(e) => set("subtitle", e.target.value)} />}</Field>
+      <Field label="Title">{(x) => <input {...x} placeholder="Post title" value={p.title} onChange={(e) => set("title", e.target.value)} />}</Field>
+      <Field label="Subtitle">{(x) => <input {...x} placeholder="A short supporting line" value={p.subtitle ?? ""} onChange={(e) => set("subtitle", e.target.value)} />}</Field>
       <div className="form-grid">
         <div className="field">
           <label htmlFor="post-cat">Category</label>
@@ -120,17 +120,17 @@ export function PostEditor() {
             <button type="button" className="btn ghost" onClick={() => setCatOpen(true)}>+ New</button>
           </div>
         </div>
-        <Field label="Author">{(x) => <input {...x} value={p.author ?? ""} onChange={(e) => set("author", e.target.value)} />}</Field>
+        <Field label="Author">{(x) => <input {...x} placeholder="Author name" value={p.author ?? ""} onChange={(e) => set("author", e.target.value)} />}</Field>
       </div>
       {catOpen && <CategoryDialog cats={cats ?? []} posts={allPosts ?? []} onChange={setCats} onClose={() => setCatOpen(false)} onPick={(c) => set("category", c)} />}
       <label className="row" style={{ marginBottom: "1rem" }}><input type="checkbox" checked={!!p.featured} onChange={(e) => set("featured", e.target.checked)} /> Feature on the blog home</label>
-      <Field label="Summary" hint="Shown in the post list and used for sharing.">{(x) => <textarea {...x} style={{ minHeight: 80 }} value={p.summary} onChange={(e) => set("summary", e.target.value)} />}</Field>
+      <Field label="Summary" hint="Shown in the post list and used for sharing.">{(x) => <textarea {...x} placeholder="One or two sentences summarising the post" style={{ minHeight: 80 }} value={p.summary} onChange={(e) => set("summary", e.target.value)} />}</Field>
       <RichText value={p.body ?? ""} onChange={(h) => set("body", h)} />
       <div className="field"><label>Cover image</label><div className="row">{p.cover_url && <img src={p.cover_url} alt="Cover" style={{ height: 60, borderRadius: 4 }} />}<UploadButton label="Upload cover" accept="image/*" onDone={(u) => set("cover_url", u)} /></div></div>
       <div className="card" style={{ marginBottom: "1.25rem" }}><h3>SEO</h3>
-        <Field label="URL slug" hint="Leave blank to generate from the title.">{(x) => <input {...x} value={p.slug ?? ""} onChange={(e) => set("slug", e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} />}</Field>
-        <Field label="SEO title">{(x) => <input {...x} value={p.seo_title ?? ""} onChange={(e) => set("seo_title", e.target.value)} />}</Field>
-        <Field label="SEO description">{(x) => <textarea {...x} style={{ minHeight: 70 }} value={p.seo_description ?? ""} onChange={(e) => set("seo_description", e.target.value)} />}</Field></div>
+        <Field label="URL slug" hint="Leave blank to generate from the title.">{(x) => <input {...x} placeholder="my-post-title" value={p.slug ?? ""} onChange={(e) => set("slug", e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} />}</Field>
+        <Field label="SEO title">{(x) => <input {...x} placeholder="Title shown in search results" value={p.seo_title ?? ""} onChange={(e) => set("seo_title", e.target.value)} />}</Field>
+        <Field label="SEO description">{(x) => <textarea {...x} placeholder="Description shown in search results" style={{ minHeight: 70 }} value={p.seo_description ?? ""} onChange={(e) => set("seo_description", e.target.value)} />}</Field></div>
       <div className="row">
         <button className="btn ghost" disabled={busy} onClick={() => save(live ? "published" : p.status === "unpublished" ? "unpublished" : "draft")}>{live ? "Update" : "Save as draft"}</button>
         {live ? <button className="btn secondary" disabled={busy} onClick={() => save("unpublished")}>Unpublish</button> : <button className="btn" disabled={busy} onClick={() => save("published")}>Publish</button>}

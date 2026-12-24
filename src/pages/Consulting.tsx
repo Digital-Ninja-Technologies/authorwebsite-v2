@@ -56,15 +56,15 @@ export default function Consulting() {
             <form onSubmit={submit} noValidate>
               {fail && <ErrorBox message={fail} />}
               <div className="form-grid">
-                <Field label="Name" error={errs.name}>{(p) => <input {...p} value={f.name} onChange={set("name")} autoComplete="name" />}</Field>
-                <Field label="Email" error={errs.email}>{(p) => <input {...p} type="email" value={f.email} onChange={set("email")} autoComplete="email" />}</Field>
-                <Field label="Organisation" error={errs.organisation}>{(p) => <input {...p} value={f.organisation} onChange={set("organisation")} autoComplete="organization" />}</Field>
-                <Field label="Role" error={errs.role}>{(p) => <input {...p} value={f.role} onChange={set("role")} autoComplete="organization-title" />}</Field>
+                <Field label="Name" error={errs.name}>{(p) => <input {...p} placeholder="Your full name" value={f.name} onChange={set("name")} autoComplete="name" />}</Field>
+                <Field label="Email" error={errs.email}>{(p) => <input {...p} placeholder="you@company.com" type="email" value={f.email} onChange={set("email")} autoComplete="email" />}</Field>
+                <Field label="Organisation" error={errs.organisation}>{(p) => <input {...p} placeholder="Your company" value={f.organisation} onChange={set("organisation")} autoComplete="organization" />}</Field>
+                <Field label="Role" error={errs.role}>{(p) => <input {...p} placeholder="e.g. Head of Vendor Risk" value={f.role} onChange={set("role")} autoComplete="organization-title" />}</Field>
               </div>
               <Field label="What do you need help with?" error={errs.topic}>
                 {(p) => <select {...p} value={f.topic} onChange={set("topic")}><option value="">Select…</option>{site?.consulting_topics.map((t) => <option key={t}>{t}</option>)}</select>}
               </Field>
-              <Field label="Message (optional)">{(p) => <textarea {...p} value={f.message} onChange={set("message")} />}</Field>
+              <Field label="Message (optional)">{(p) => <textarea {...p} placeholder="Tell us a little about what you need…" value={f.message} onChange={set("message")} />}</Field>
               <button className="v-btn v-btn--signal v-btn--lg v-btn--block" disabled={busy}>{busy ? "Sending…" : <>Send enquiry <Arrow /></>}</button>
             </form>
           )}

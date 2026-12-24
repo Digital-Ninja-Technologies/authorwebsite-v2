@@ -73,10 +73,10 @@ export function Reviews({ bookId }: { bookId: string }) {
                 {err && <ErrorBox message={err} />}
                 <StarPicker value={f.rating} onChange={(rating) => setF({ ...f, rating })} />
                 <div className="form-grid">
-                  <Field label="Your name">{(p) => <input {...p} value={f.reviewer_name} maxLength={80} onChange={(e) => setF({ ...f, reviewer_name: e.target.value })} autoComplete="name" />}</Field>
-                  <Field label="Headline (optional)">{(p) => <input {...p} value={f.title} maxLength={100} onChange={(e) => setF({ ...f, title: e.target.value })} />}</Field>
+                  <Field label="Your name">{(p) => <input {...p} placeholder="Your name" value={f.reviewer_name} maxLength={80} onChange={(e) => setF({ ...f, reviewer_name: e.target.value })} autoComplete="name" />}</Field>
+                  <Field label="Headline (optional)">{(p) => <input {...p} placeholder="Sum up your review in a few words" value={f.title} maxLength={100} onChange={(e) => setF({ ...f, title: e.target.value })} />}</Field>
                 </div>
-                <Field label="Your review">{(p) => <textarea {...p} rows={4} value={f.comment} maxLength={2000} onChange={(e) => setF({ ...f, comment: e.target.value })} />}</Field>
+                <Field label="Your review">{(p) => <textarea {...p} placeholder="What did you think of the book?" rows={4} value={f.comment} maxLength={2000} onChange={(e) => setF({ ...f, comment: e.target.value })} />}</Field>
                 <button className="v-btn v-btn--ink" disabled={busy}>{busy ? "Sending…" : "Submit review"}</button>
               </form>
             )}
