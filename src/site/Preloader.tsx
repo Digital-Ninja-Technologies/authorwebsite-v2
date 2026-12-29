@@ -42,15 +42,7 @@ export function Preloader() {
   return (
     <div className={`v-pre${phase === "out" ? " is-out" : ""}`} role="status" aria-label="Loading">
       <div className="v-pre__mid">
-        <svg className="v-pre__svg" viewBox="0 0 220 90" aria-hidden="true">
-          <path className="v-pre__l" pathLength={1} d="M10 70 L70 40 L120 56 L170 22 L210 30" />
-          <path className="v-pre__l v-pre__l--s" pathLength={1} d="M120 56 L170 22" />
-          <circle className="v-pre__n" cx="10" cy="70" r="5" style={{ ["--k" as string]: 0 }} />
-          <circle className="v-pre__n" cx="70" cy="40" r="5" style={{ ["--k" as string]: 1 }} />
-          <circle className="v-pre__n v-pre__n--s" cx="120" cy="56" r="6" style={{ ["--k" as string]: 2 }} />
-          <circle className="v-pre__n v-pre__n--s" cx="170" cy="22" r="7" style={{ ["--k" as string]: 3 }} />
-          <circle className="v-pre__n" cx="210" cy="30" r="4" style={{ ["--k" as string]: 4 }} />
-        </svg>
+        <span className="v-pre__logo"><img src="/logo.png" alt="" /></span>
         <div className="v-pre__word" aria-hidden="true">
           {"TPRM".split("").map((c, i) => <span key={i} style={{ ["--i" as string]: i } as React.CSSProperties}>{c}</span>)}
         </div>

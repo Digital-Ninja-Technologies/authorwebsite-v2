@@ -24,9 +24,7 @@ const ICONS: Record<string, ReactNode> = {
 const LINKS: [string, string][] = [["books", "Books"], ["orders", "Orders"], ["transactions", "Transactions"], ["enquiries", "Enquiries"], ["podcast", "Podcast"], ["posts", "Blog"], ["reviews", "Reviews"], ["endorsements", "Endorsements"], ["settings", "Settings"]];
 
 export function Mark() {
-  return (
-    <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#FF4A1C" /><path d="M14 44 L28 30 L38 36 L50 20" fill="none" stroke="#0C0D10" strokeOpacity=".5" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /><circle cx="14" cy="44" r="4.5" fill="#0C0D10" /><circle cx="28" cy="30" r="4.5" fill="#0C0D10" /><circle cx="38" cy="36" r="5" fill="#fff" /><circle cx="50" cy="20" r="6" fill="#fff" /></svg>
-  );
+  return <span className="logo-tile" aria-hidden="true"><img src="/logo.png" alt="" /></span>;
 }
 
 export default function AdminLayout() {
