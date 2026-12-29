@@ -512,3 +512,4 @@ html[data-loading] .v2 .v-hero__copy > .v-lead, html[data-loading] .v2 .v-hero__
 .v2 .v-nb.is-stuck:not(.is-open) .v-nb__bar { background: rgba(247,246,242,.82); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); box-shadow: 0 1px 0 rgba(12,13,16,.08); }
 /* nav content lines up with the page content width; the frosted bar still spans the screen */
 .v2 .v-nb__bar { padding-inline: max(var(--v-gut), calc((100% - var(--v-max)) / 2 + var(--v-gut))); }
+@media (max-width: 860px) { .v2 .v-nb__links a em { font-size: clamp(1.6rem, 7.2vw, 2.4rem); letter-spacing: -.035em; } .v2 .v-nb__links a { grid-template-columns: 2.4rem 1fr auto; gap: .6rem; padding: .5rem 0; } .v2 .v-nb__links a small { font-size: .7rem; } .v2 .v-nb__links a svg { width: 24px; height: 24px; } }
