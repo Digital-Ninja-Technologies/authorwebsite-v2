@@ -513,3 +513,13 @@ html[data-loading] .v2 .v-hero__copy > .v-lead, html[data-loading] .v2 .v-hero__
 /* nav content lines up with the page content width; the frosted bar still spans the screen */
 .v2 .v-nb__bar { padding-inline: max(var(--v-gut), calc((100% - var(--v-max)) / 2 + var(--v-gut))); }
 @media (max-width: 860px) { .v2 .v-nb__links a em { font-size: clamp(1.6rem, 7.2vw, 2.4rem); letter-spacing: -.035em; } .v2 .v-nb__links a { grid-template-columns: 2.4rem 1fr auto; gap: .6rem; padding: .5rem 0; } .v2 .v-nb__links a small { font-size: .7rem; } .v2 .v-nb__links a svg { width: 24px; height: 24px; } }
+
+/* touch-friendly tap targets on phones */
+@media (max-width: 860px) {
+  .v2 .v-crumbs a { display: inline-flex; align-items: center; min-height: 40px; }
+  .v2 .v-foot li a, .v2 .v-foot__top a { display: inline-flex; align-items: center; min-height: 40px; }
+  .v2 .v-foot__base a { min-height: 40px; display: inline-flex; align-items: center; }
+  .v2 main p a:not(.v-btn), .v2 main .v-mute a { padding-block: .6rem; margin-block: -.6rem; display: inline-block; }
+  .v2 main a[class*="chip"], .v2 main button[class*="chip"], .v2 main a[class*="pill"], .v2 main button[class*="pill"], .v2 main [class*="filter"] a, .v2 main [class*="filter"] button { min-height: 40px; display: inline-flex; align-items: center; }
+  .v2 input, .v2 select, .v2 textarea { font-size: 16px; } /* stops iOS zooming into fields */
+}
