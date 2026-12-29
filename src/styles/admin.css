@@ -192,3 +192,33 @@
 .admin .wp__box select { width: 100%; }
 
 .logo-tile { flex: none; display: grid; place-items: center; width: 40px; height: 40px; background: #F7F6F2; border-radius: 12px; } .logo-tile img { width: 30px; height: 30px; object-fit: contain; }
+
+/* ---- phones: stacked-card tables, roomier controls ---- */
+@media (max-width: 720px) {
+  .admin-main { padding-inline: .2rem; }
+  .admin-links { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 1.2rem; }
+  .admin .table-wrap { background: transparent; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+  .admin table, .admin tbody, .admin tr, .admin td { display: block; width: 100%; }
+  .admin table thead { display: none; }
+  .admin tbody tr { background: #fff; border: 1px solid var(--rule-soft); border-radius: 22px; padding: .5rem 1.1rem; margin-bottom: .8rem; box-shadow: 0 14px 30px -26px rgba(12,13,16,.25); }
+  .admin tbody td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 0; border: 0; border-bottom: 1px solid var(--rule-soft); text-align: right; white-space: normal; min-width: 0; }
+  .admin tbody td:last-child { border-bottom: 0; }
+  .admin tbody td[data-label]::before { content: attr(data-label); flex: none; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: left; }
+  .admin tbody td > * { min-width: 0; }
+  .admin td.row, .admin tbody td:has(> .btn:only-child), .admin tbody td:last-child:not([data-label]) { flex-wrap: wrap; justify-content: flex-start; padding-top: .8rem; }
+  .admin tbody td[data-label=""]::before, .admin tbody td:not([data-label])::before { content: none; }
+  .admin td.row { display: flex; gap: .4rem; } .admin td.row > * { margin: 0; }
+  .admin tbody tr:nth-child(even) { background: #fff; }
+  .admin .btn.small, .admin .btn { min-height: 42px; } .admin .btn.small { padding-inline: 1rem; }
+  .admin .head, .admin .page-head { flex-wrap: wrap; gap: .6rem; }
+  .admin select, .admin .input { font-size: 16px; }
+  .admin .row:has(> select), .admin .filters { flex-wrap: wrap; } .admin .row > select { flex: 1 1 150px; min-width: 0; }
+  .admin .pager, .admin .pager > * { flex-wrap: wrap; justify-content: center; gap: .5rem; }
+  .wp__actions { grid-template-columns: 1fr 1fr; } .dialog { max-width: calc(100vw - 24px); }
+}
+@media (max-width: 720px) {
+  .admin tbody td[data-label]:not(.row) { display: grid; grid-auto-rows: auto; row-gap: .15rem; grid-template-columns: minmax(5.5rem, 34%) 1fr; column-gap: .8rem; align-items: center; justify-items: end; }
+  .admin tbody td[data-label]:not(.row)::before { grid-column: 1; grid-row: 1; justify-self: start; align-self: start; padding-top: .15rem; }
+  .admin tbody td[data-label]:not(.row) > * { grid-column: 2; max-width: 100%; overflow-wrap: anywhere; }
+}
+@media (max-width: 720px) { .admin tbody td { width: auto !important; max-width: none !important; } .admin tbody td strong { display: block; } }

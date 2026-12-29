@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { api } from "../api";
 import "../styles/admin.css";
 
@@ -31,6 +31,18 @@ export default function AdminLayout() {
   const nav = useNavigate();
   const [ok, setOk] = useState(false);
   useEffect(() => { document.documentElement.dataset.theme = "dark-gold"; api.adminOrders().then(() => setOk(true)).catch(() => nav("/admin/login")); }, [nav]);
+  // Label every table cell with its column heading so tables can collapse into stacked cards on phones.
+  useEffect(() => {
+    const root = document.querySelector(".admin-main"); if (!root) return;
+    const label = () => root.querySelectorAll("table").forEach((t) => {
+      const heads = [...t.querySelectorAll("thead th")].map((h) => (h.textContent || "").trim());
+      t.querySelectorAll("tbody tr").forEach((tr) => [...tr.children].forEach((c, i) => { if (heads[i] && c.getAttribute("data-label") !== heads[i]) c.setAttribute("data-label", heads[i]); }));
+    });
+    label(); const mo = new MutationObserver(label); mo.observe(root, { childList: true, subtree: true }); return () => mo.disconnect();
+  }, [ok]);
+  // keep the active section visible in the phone nav strip
+  const loc = useLocation();
+  useEffect(() => { document.querySelector(".admin-links a.active")?.scrollIntoView({ inline: "center", block: "nearest" }); }, [loc.pathname, ok]);
   if (!ok) return null;
   return (
     <div className="admin">

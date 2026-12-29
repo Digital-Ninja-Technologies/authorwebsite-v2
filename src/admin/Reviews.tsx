@@ -25,7 +25,7 @@ export default function AdminReviews() {
       {loading && <Loading />}{error && <ErrorBox message={error} />}
       {data && <><div className="table-wrap"><table><thead><tr><th>Date</th><th>Book</th><th>Reviewer</th><th>Rating</th><th>Review</th><th>Status</th><th></th></tr></thead>
         <tbody>{pg.items.map((r) => <tr key={r.id}><td>{fmtDate(r.created_at)}</td><td>{title(r.book_id)}</td><td>{r.reviewer_name}</td><td>{stars(r.rating)}</td>
-          <td style={{ maxWidth: 340, whiteSpace: "normal" }}>{r.title && <strong>{r.title}<br /></strong>}{r.comment}</td><td><Badge v={r.status} /></td>
+          <td style={{ maxWidth: 340, whiteSpace: "normal" }}>{r.title && <strong>{r.title}</strong>}<span>{r.comment}</span></td><td><Badge v={r.status} /></td>
           <td className="row">{r.status === "pending"
             ? <button className="btn small" onClick={() => set(r, "approved")}>Approve</button>
             : <button className="btn ghost small" onClick={() => set(r, "pending")}>Unapprove</button>}
