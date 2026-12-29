@@ -506,3 +506,4 @@ html[data-loading] .v2 .v-hero__copy > .v-lead, html[data-loading] .v2 .v-hero__
 .v-pre__logo { display: grid; place-items: center; width: clamp(96px, 16vw, 132px); aspect-ratio: 1; background: #F7F6F2; border-radius: 28%; opacity: 0; transform: scale(.6); animation: v-pre-logo .8s cubic-bezier(.34,1.56,.64,1) .15s forwards; }
 .v-pre__logo img { width: 74%; height: 74%; object-fit: contain; }
 @keyframes v-pre-logo { to { opacity: 1; transform: scale(1); } }
+.v-brand img { width: 56px; height: 56px; margin: -10px 0; }

@@ -6,7 +6,7 @@ import { Arrow } from "./ui";
 import { Preloader } from "./Preloader";
 
 export function Brand() {
-  return <Link to="/" className="v-brand" aria-label="TPRM, home"><img src="/logo.png" alt="" width="48" height="48" /><b>TPRM</b></Link>;
+  return <Link to="/" className="v-brand" aria-label="TPRM, home"><img src="/logo.png" alt="" width="56" height="56" /></Link>;
 }
 
 // Nav style switch: open the site with #/?nav=b to try the full-screen menu, ?nav=a to go back. Remembered per browser.

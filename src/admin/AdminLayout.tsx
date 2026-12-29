@@ -35,7 +35,7 @@ export default function AdminLayout() {
   return (
     <div className="admin">
       <nav className="admin-side" aria-label="Dashboard">
-        <span className="wordmark"><Mark /><span>TPRM<small>Dashboard</small></span></span>
+        <span className="wordmark"><Mark /><span>Dashboard</span></span>
         <div className="admin-links">
           {LINKS.map(([p, l]) => <NavLink key={p} to={`/admin/${p}`}>{ICONS[p]}<span>{l}</span></NavLink>)}
         </div>

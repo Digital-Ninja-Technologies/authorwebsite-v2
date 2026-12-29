@@ -43,9 +43,7 @@ export function Preloader() {
     <div className={`v-pre${phase === "out" ? " is-out" : ""}`} role="status" aria-label="Loading">
       <div className="v-pre__mid">
         <span className="v-pre__logo"><img src="/logo.png" alt="" /></span>
-        <div className="v-pre__word" aria-hidden="true">
-          {"TPRM".split("").map((c, i) => <span key={i} style={{ ["--i" as string]: i } as React.CSSProperties}>{c}</span>)}
-        </div>
+        
         <p className="v-pre__sub">Third-party risk</p>
       </div>
       <div className="v-pre__foot">
