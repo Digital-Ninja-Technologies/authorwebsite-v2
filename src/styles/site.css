@@ -510,3 +510,5 @@ html[data-loading] .v2 .v-hero__copy > .v-lead, html[data-loading] .v2 .v-hero__
 
 .v2 .v-nb__bar { transition: background .35s, box-shadow .35s, backdrop-filter .35s; }
 .v2 .v-nb.is-stuck:not(.is-open) .v-nb__bar { background: rgba(247,246,242,.82); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); box-shadow: 0 1px 0 rgba(12,13,16,.08); }
+/* nav content lines up with the page content width; the frosted bar still spans the screen */
+.v2 .v-nb__bar { padding-inline: max(var(--v-gut), calc((100% - var(--v-max)) / 2 + var(--v-gut))); }
