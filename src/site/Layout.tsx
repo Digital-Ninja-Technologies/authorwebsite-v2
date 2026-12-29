@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import { api, type SiteSettings } from "../api";
 import { track, trackPage } from "../analytics";
 import { Arrow } from "./ui";
@@ -7,15 +7,6 @@ import { Preloader } from "./Preloader";
 
 export function Brand() {
   return <Link to="/" className="v-brand" aria-label="TPRM, home"><img src="/logo.png" alt="" width="56" height="56" /></Link>;
-}
-
-// Nav style switch: open the site with #/?nav=b to try the full-screen menu, ?nav=a to go back. Remembered per browser.
-function useNavStyle(): "a" | "b" {
-  const [v] = useState<"a" | "b">(() => {
-    const m = /[?&]nav=([ab])/.exec(window.location.href);
-    try { if (m) localStorage.setItem("v2-nav", m[1]); return (localStorage.getItem("v2-nav") as "a" | "b") || "a"; } catch { return (m?.[1] as "a" | "b") || "a"; }
-  });
-  return v;
 }
 
 function NavTakeover({ links, consulting, site, cta }: { links: [string, string][]; consulting: string; site: SiteSettings | null; cta: () => void }) {
@@ -62,16 +53,11 @@ function NavTakeover({ links, consulting, site, cta }: { links: [string, string]
 }
 
 export function SiteContext() {
-  const navStyle = useNavStyle();
   const [site, setSite] = useState<SiteSettings | null>(null);
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const loc = useLocation();
   useEffect(() => { api.getSite().then(setSite).catch(() => {}); }, []);
-  useEffect(() => { setOpen(false); window.scrollTo(0, 0); trackPage(loc.pathname); }, [loc.pathname]);
+  useEffect(() => { window.scrollTo(0, 0); trackPage(loc.pathname); }, [loc.pathname]);
   useEffect(() => { if (site) document.documentElement.dataset.theme = site.theme; }, [site]);
-  useEffect(() => { const f = () => setScrolled(window.scrollY > 8); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
-  useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [open]);
 
   const name = site?.author_name ?? "Author";
   const consulting = site?.consulting_label ?? "Consulting";
@@ -82,21 +68,7 @@ export function SiteContext() {
     <div className="v2">
       <Preloader />
       <a className="v-skip" href="#main">Skip to content</a>
-      {navStyle === "b" && <NavTakeover links={links} consulting={consulting} site={site} cta={cta} />}
-      {navStyle === "a" && <header className={`v-head${scrolled ? " is-scrolled" : ""}`}>
-        <div className="v-bar">
-          <Brand />
-          <nav className="v-nav" aria-label="Main">{links.map(([to, l]) => <NavLink key={to} to={to} className={({ isActive }) => (isActive ? "active" : "")}>{l}</NavLink>)}</nav>
-          <Link to="/consulting" className="v-btn v-btn--signal v-btn--sm v-head__cta" onClick={cta}>{consulting}</Link>
-          <button className="v-burger" aria-expanded={open} aria-controls="v-sheet" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}><span /><span /></button>
-        </div>
-        {open && (
-          <div className="v-sheet" id="v-sheet" role="dialog" aria-label="Menu">
-            <nav>{[...links, ["/consulting", consulting] as [string, string]].map(([to, l]) => <Link key={to} to={to} onClick={to === "/consulting" ? cta : undefined}>{l}<Arrow /></Link>)}</nav>
-            <p className="v-mute">{site?.tagline}</p>
-          </div>
-        )}
-      </header>}
+      <NavTakeover links={links} consulting={consulting} site={site} cta={cta} />
       <main id="main"><Outlet context={{ site }} /></main>
       <footer className="v-foot">
         <div className="v-wrap">
