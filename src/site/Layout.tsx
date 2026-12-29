@@ -11,19 +11,15 @@ export function Brand() {
 
 function NavTakeover({ links, consulting, site, cta }: { links: [string, string][]; consulting: string; site: SiteSettings | null; cta: () => void }) {
   const [open, setOpen] = useState(false);
-  const [hide, setHide] = useState(false);
+  const [stuck, setStuck] = useState(false);
   const loc = useLocation();
+  useEffect(() => { const f = () => setStuck(window.scrollY > 12); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
   useEffect(() => { setOpen(false); }, [loc.pathname]);
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [open]);
-  useEffect(() => {
-    let last = window.scrollY;
-    const f = () => { const y = window.scrollY; setHide(y > last && y > 160); last = y; };
-    window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f);
-  }, []);
   useEffect(() => { const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
   const all: [string, string][] = [["/", "Home"], ...links, ["/consulting", consulting]];
   return (
-    <header className={`v-nb${hide && !open ? " is-hidden" : ""}${open ? " is-open" : ""}`}>
+    <header className={`v-nb${open ? " is-open" : ""}${stuck ? " is-stuck" : ""}`}>
       <div className="v-nb__bar">
         <Brand />
         <div className="v-nb__r">

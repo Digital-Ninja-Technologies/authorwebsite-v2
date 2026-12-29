@@ -507,3 +507,6 @@ html[data-loading] .v2 .v-hero__copy > .v-lead, html[data-loading] .v2 .v-hero__
 .v-pre__logo img { width: 74%; height: 74%; object-fit: contain; }
 @keyframes v-pre-logo { to { opacity: 1; transform: scale(1); } }
 .v-brand img { width: 56px; height: 56px; margin: -10px 0; }
+
+.v2 .v-nb__bar { transition: background .35s, box-shadow .35s, backdrop-filter .35s; }
+.v2 .v-nb.is-stuck:not(.is-open) .v-nb__bar { background: rgba(247,246,242,.82); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); box-shadow: 0 1px 0 rgba(12,13,16,.08); }
